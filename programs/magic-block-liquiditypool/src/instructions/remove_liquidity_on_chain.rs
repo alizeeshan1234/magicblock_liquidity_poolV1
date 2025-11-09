@@ -165,7 +165,7 @@ pub fn remove_liquidity_on_chain(
     };
 
     let cpi_context_a = CpiContext::new_with_signer(ctx.accounts.token_program.to_account_info(), cpi_accounts_a, signer_seeds);
-    transfer(cpi_context_a, params.min_amount_a)?;
+    transfer(cpi_context_a, amount_a_to_withdraw)?;
 
     let cpi_accounts_b = Transfer {
         from: ctx.accounts.token_vault_b.to_account_info(),
@@ -174,7 +174,7 @@ pub fn remove_liquidity_on_chain(
     };
 
     let cpi_context_b = CpiContext::new_with_signer(ctx.accounts.token_program.to_account_info(), cpi_accounts_b, signer_seeds);
-    transfer(cpi_context_b, params.min_amount_b)?;
+    transfer(cpi_context_b, amount_b_to_withdraw)?;
     
     msg!("Transfer Tokens from vaults to provider accounts");
 

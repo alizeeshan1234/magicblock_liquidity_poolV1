@@ -317,9 +317,9 @@ describe("magic-block-liquiditypool", () => {
   it("Add Liquidity ER", async () => {
     const addLiquidityParams = {
       user: provider.wallet.publicKey,
-      amountA: new anchor.BN(50),
-      amountB: new anchor.BN(50),
-      minLpTokens: new anchor.BN(50),
+      amountA: new anchor.BN(100),
+      amountB: new anchor.BN(100),
+      minLpTokens: new anchor.BN(100),
     };
 
     const tx = await program.methods.processAddLiquidityEr(addLiquidityParams).accountsPartial({
