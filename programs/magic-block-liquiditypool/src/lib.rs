@@ -20,7 +20,7 @@ pub use state::*;
 use state::{pool::Pool, liquidity_provider::LiquidityProvider};
 
 
-declare_id!("pXp8wonDQc8Bq9khTb8xGv8sdspLct6qod24FmAJqHs");
+declare_id!("918a7XGheMYQDPcZAbCr7c5HhJZdX1tHAvd6i1aqkVAh");
 
 #[program]
 pub mod magic_block_liquiditypool {
@@ -61,9 +61,9 @@ pub mod magic_block_liquiditypool {
         instructions::add_liquidity_er::add_liquidity_er(ctx, params)
     }
 
-    pub fn process_mint_lp_tokens(ctx: Context<MintLpTokens>, mint_amount: u64) -> Result<()> {
-        instructions::mint_lp_tokens::mint_lp_tokens(ctx, mint_amount)
-    }
+    // pub fn process_mint_lp_tokens(ctx: Context<MintLpTokens>, mint_amount: u64) -> Result<()> {
+    //     instructions::mint_lp_tokens::mint_lp_tokens(ctx, mint_amount)
+    // }
 
     pub fn process_commit_and_mint_lp_tokens(ctx: Context<CommitAndMintLpTokens>) -> Result<()> {
 
@@ -145,9 +145,9 @@ pub mod magic_block_liquiditypool {
         instructions::remove_liquidity_er(ctx, params)
     }
 
-    pub fn process_burn_lp_tokens(ctx: Context<BurnLpTokens>, burn_amount: u64) -> Result<()> {
-        instructions::burn_lp_tokens::burn_lp_tokens(ctx, burn_amount)
-    }
+    // pub fn process_burn_lp_tokens(ctx: Context<BurnLpTokens>, burn_amount: u64) -> Result<()> {
+    //     instructions::burn_lp_tokens::burn_lp_tokens(ctx, burn_amount)
+    // }
 
     pub fn process_commit_and_burn_lp_tokens(ctx: Context<CommitAndBurnMintLpTokens>) -> Result<()> {
 
