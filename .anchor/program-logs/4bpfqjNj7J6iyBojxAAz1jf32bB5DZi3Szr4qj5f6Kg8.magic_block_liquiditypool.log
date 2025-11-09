@@ -1,0 +1,364 @@
+Streaming transaction logs mentioning 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8. Confirmed commitment
+Transaction executed in slot 420439669:
+  Signature: 3cP9aDaEUgQ1SVUSy7iAtXaspCLiYgw5iRrtosW95SGBKA34AAziXbgTVTNgnRG1u9veiBzPgYW6x8rmWiqHWvda
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: Initialize
+    Program log: Greetings from: 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 2943 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439671:
+  Signature: 3b9xvqTkuPLyyurKpfQ2CtxAwMJBN914Yw95kzoer8thMeB7B5A6MPLKb31DzhpRjxTQmqgiaJ17kBiquzeFqbLo
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessInitializePool
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: InitializeMint2
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 2828 of 187089 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: InitializeAccount3
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4241 of 175765 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: InitializeAccount3
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4214 of 156724 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: InitializeAccount3
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4214 of 136349 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Initializing Liquidity Pool...
+    Program log: Liquidity Pool Initialized Successfully!
+    Program log: Creating LP Token Metadata...
+    Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s invoke [2]
+    Program log: IX: Create Metadata Accounts v3
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program log: Allocate space for the account
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program log: Assign the account to the owning program
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s consumed 37572 of 125064 compute units
+    Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s success
+    Program log: LP Token Created!
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 114665 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439688:
+  Signature: 4exCU75xPDnmV9fCbcSbZg3GeVWgLbfJJkbr595S6E2WDkpR7HFjKAspCvDbB7s73ZdZwBNXSPY8Z9CPsfF17du1
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessDelegatePool
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [2]
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 15942 of 173118 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program log: Pool account delegated successfully!
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 44876 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439715:
+  Signature: 2Kgi2HGDBVJymHoPtbwMZN8vd89gJmkuJ6EbsZJZCkMQoK4a8KusAn2AZMCLQgzTZWJ7EgHeCaAqszbaVZt4kKMn
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessInitializeLiquidityProvider
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program log: Initializing Liquidity Provider...
+    Program log: Initialized Liquidity Provider Succesfully!
+    Program log: Liquidity Provider Info: Account { account: LiquidityProvider { provider: 3oLMD8mcD1PGmi9p9Y7qQX3661nyoPBcnPo54n7CWjsi, total_liquidity_provided: 0, total_lp_tokens: 0, liquidity_pools_info: [LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }], latest_liquidity_provided_on: 0, bump: 254 }, info: AccountInfo { key: uvcHVAevNhW4Y1K6GSmesP6RyHrBBsLhvv7XkPFKb1e, owner: 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8, is_signer: false, is_writable: true, executable: false, rent_epoch: 18446744073709551615, lamports: 6911280, data.len: 865, data: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, .. } }
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 98717 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439718:
+  Signature: 2Kgi2HGDBVJymHoPtbwMZN8vd89gJmkuJ6EbsZJZCkMQoK4a8KusAn2AZMCLQgzTZWJ7EgHeCaAqszbaVZt4kKMn
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessInitializeLiquidityProvider
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program log: Initializing Liquidity Provider...
+    Program log: Initialized Liquidity Provider Succesfully!
+    Program log: Liquidity Provider Info: Account { account: LiquidityProvider { provider: 3oLMD8mcD1PGmi9p9Y7qQX3661nyoPBcnPo54n7CWjsi, total_liquidity_provided: 0, total_lp_tokens: 0, liquidity_pools_info: [LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }, LiquidityPoolInfo { pool: 11111111111111111111111111111111, token_mint: 11111111111111111111111111111111, liquidity_amount: 0, lp_tokens: 0 }], latest_liquidity_provided_on: 0, bump: 254 }, info: AccountInfo { key: uvcHVAevNhW4Y1K6GSmesP6RyHrBBsLhvv7XkPFKb1e, owner: 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8, is_signer: false, is_writable: true, executable: false, rent_epoch: 18446744073709551615, lamports: 6911280, data.len: 865, data: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, .. } }
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 98717 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439733:
+  Signature: 3ZboWfiuapHHzumoEZ7J9KjLBJSeZ3CzceBPqQNgRvdjcUx61xXyahzzuuovUFx9duDHzBLmkfAz166ZYdbNRiiq
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessDelegateLiquidityProvider
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [2]
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 21942 of 166667 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program log: Liquidity Provider account delegated successfully!
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 58411 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439760:
+  Signature: 3NHDXZ4Tmq511uAFH2ssNetxFdJtNBXRKHeax11yGkHGXAJG7yAg3Z9rfqBRi9Jb9cQWUCbzHkhaJeGxzeCGzDq5
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessDepositAddLiquidityOnChain
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Transfer
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 159429 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Transferred 100 of Token A to Vault
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Transfer
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 152486 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Transferred 100 of Token B to Vault
+    Program log: Deposit Recept created successfully!
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 55507 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439763:
+  Signature: 3NHDXZ4Tmq511uAFH2ssNetxFdJtNBXRKHeax11yGkHGXAJG7yAg3Z9rfqBRi9Jb9cQWUCbzHkhaJeGxzeCGzDq5
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessDepositAddLiquidityOnChain
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Transfer
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 159429 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Transferred 100 of Token A to Vault
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Transfer
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 152486 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Transferred 100 of Token B to Vault
+    Program log: Deposit Recept created successfully!
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 55507 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439775:
+  Signature: YyCT1iDzMGboveQgp7hbhBsU6MctRioTsKdpBq4k967Aid6esJcGvNzmmCrLvGJvWtJTDFAxTKvTaBXMoCwt6jS
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessDelegateAddLiquidityReceipt
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [2]
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 15942 of 172309 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program log: Deposit receipt delegated successfully!
+    Program log: Receipt : Account { account: DepositRecept { pool: 66mQ9Wrj7UMDwUMx2mQJrrHsn55ae3nSwL2Lf41PCPz6, liquidity_provider: 3oLMD8mcD1PGmi9p9Y7qQX3661nyoPBcnPo54n7CWjsi, amount_a: 100, amount_b: 100, lp_tokens_minted: 100 }, info: AccountInfo { key: BA21eDnXzYr5PFuK41xAm68NkTa9r8dNLbKwcPnRrt9e, owner: DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh, is_signer: false, is_writable: true, executable: false, rent_epoch: 18446744073709551615, lamports: 1559040, data.len: 96, data: 18c27466c6ffe9bf4bc48a771fbdd16e9cd4ae6fba08662d765882e23b4def211f93cedf277247df2995f7ea09c9626110796e05bcfee0988df63805361f9284, .. } }
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 74723 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439823:
+  Signature: 3ok5xGPuqEQ8W4eJp8C4sytshT54t8EJmbExyJG2GG1FkdGZ97gDHZQcCgEVvtQYN4Dmi93qEvGb3djVWd42DnG2
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessMintLpTokens
+    Program log: Minting 50 LP tokens on-chain to provider
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: MintTo
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4538 of 186915 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Successfully minted 50 LP tokens on-chain
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 18408 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439825:
+  Signature: 3ok5xGPuqEQ8W4eJp8C4sytshT54t8EJmbExyJG2GG1FkdGZ97gDHZQcCgEVvtQYN4Dmi93qEvGb3djVWd42DnG2
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessMintLpTokens
+    Program log: Minting 50 LP tokens on-chain to provider
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: MintTo
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4538 of 186915 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Successfully minted 50 LP tokens on-chain
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 18408 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439871:
+  Signature: 2J9wPfpQZLpFN7hTjkobeg5WTXGMwyadxevYazsrcLCGrA9UvaR2JUeCifPoGuxPfEJ7dCtrDCMfdfWpALMsLaRN
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessRemoveLiquidityOnChain
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Transfer
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 157537 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Transfer
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 151009 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Transfer Tokens from vaults to provider accounts
+    Program log: Created withdraw receipt account
+    Program log: LP tokens to burn: 5
+    Program log: Token A withdrawn: 10
+    Program log: Token B withdrawn: 10
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 55866 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439872:
+  Signature: 2J9wPfpQZLpFN7hTjkobeg5WTXGMwyadxevYazsrcLCGrA9UvaR2JUeCifPoGuxPfEJ7dCtrDCMfdfWpALMsLaRN
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessRemoveLiquidityOnChain
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Transfer
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 157537 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Transfer
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 151009 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Transfer Tokens from vaults to provider accounts
+    Program log: Created withdraw receipt account
+    Program log: LP tokens to burn: 5
+    Program log: Token A withdrawn: 10
+    Program log: Token B withdrawn: 10
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 55866 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420439886:
+  Signature: 5a5c3UMvjbti8CNYmRgKUgV5zKqJaWQMdrGCzix9z5vDjqark5b5ofC1gfuJhkzDZWGcXHbWbJWd7RDso4EdgdMz
+  Status: Ok
+  Log Messages:
+    Program ComputeBudget111111111111111111111111111111 invoke [1]
+    Program ComputeBudget111111111111111111111111111111 success
+    Program ComputeBudget111111111111111111111111111111 invoke [1]
+    Program ComputeBudget111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [1]
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 34523 of 619700 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [1]
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 52523 of 585177 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [1]
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 34523 of 532654 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [1]
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 27429 of 498131 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [1]
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 45429 of 470702 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [1]
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 27429 of 425273 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [1]
+    Program log: Processing instruction: CallHandler
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [2]
+    Program log: Instruction: ProcessMintLpTokens
+    Program log: Minting 100 LP tokens on-chain to provider
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    Program log: Instruction: MintTo
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4538 of 357489 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Successfully minted 100 LP tokens on-chain
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 18248 of 370421 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 46553 of 397844 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+Transaction executed in slot 420439890:
+  Signature: 2CSuRYjhGmu1Si1J99ftLXGY1K5bEfpxGBqqWujzZamDRmkDDKhGN2agTwJd7Kii9FN7iFphHW2kRfhRFdzjWWKV
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessDelegateRemoveLiquidityReceipt
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh invoke [2]
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh consumed 17442 of 172294 compute units
+    Program DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh success
+    Program log: Withdraw receipt delegated successfully!
+    Program log: Receipt: Account { account: WithdrawRecept { pool: 66mQ9Wrj7UMDwUMx2mQJrrHsn55ae3nSwL2Lf41PCPz6, liquidity_provider: 3oLMD8mcD1PGmi9p9Y7qQX3661nyoPBcnPo54n7CWjsi, lp_tokens_to_burn: 5, amount_a_withdrawn: 10, amount_b_withdrawn: 10 }, info: AccountInfo { key: JDbhudZq7MGbRgw6pzigftobYAgCDJy4f7uuDJWehWCJ, owner: DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh, is_signer: false, is_writable: true, executable: false, rent_epoch: 18446744073709551615, lamports: 1559040, data.len: 96, data: 13f2be76443025dc4bc48a771fbdd16e9cd4ae6fba08662d765882e23b4def211f93cedf277247df2995f7ea09c9626110796e05bcfee0988df63805361f9284, .. } }
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 76422 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420440036:
+  Signature: 21fMHpTYzJgjFBQigAGdDHxxx3dU5bXYPVnQJNyKWEn88rzKz9pPeoiwwNiTJZ2K4Ys1E3LE9FhFEXgGD3JUzswD
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessBurnLpTokens
+    Program log: Burning 50 LP tokens on-chain from provider
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Burn
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4753 of 186900 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Successfully Burned 50 LP tokens on-chain
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 18638 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success
+Transaction executed in slot 420440037:
+  Signature: 21fMHpTYzJgjFBQigAGdDHxxx3dU5bXYPVnQJNyKWEn88rzKz9pPeoiwwNiTJZ2K4Ys1E3LE9FhFEXgGD3JUzswD
+  Status: Ok
+  Log Messages:
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 invoke [1]
+    Program log: Instruction: ProcessBurnLpTokens
+    Program log: Burning 50 LP tokens on-chain from provider
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: Burn
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4753 of 186900 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: Successfully Burned 50 LP tokens on-chain
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 consumed 18638 of 200000 compute units
+    Program 4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8 success

@@ -47,7 +47,7 @@ pub fn burn_lp_tokens(ctx: Context<BurnLpTokens>, burn_amount: u64) -> Result<()
     let cpi_accounts = Burn {
         mint: ctx.accounts.lp_mint.to_account_info(),
         from: ctx.accounts.provider_lp_ata.to_account_info(),
-        authority: ctx.accounts.transfer_authority.to_account_info()
+        authority: ctx.accounts.provider.to_account_info()
     };
 
     let cpi_program = ctx.accounts.token_program.to_account_info();
