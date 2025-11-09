@@ -134,7 +134,7 @@ pub fn initialize_liquidity_pool(ctx: Context<InitializeLiquidityPool>, params: 
     liquidity_pool_config.bump = ctx.bumps.pool;
     liquidity_pool_config.lp_mint_bump = ctx.bumps.lp_mint;
     liquidity_pool_config.token_a_vault_bump = ctx.bumps.token_vault_a;
-    liquidity_pool_config.token_b_vault_bump = ctx.bumps.token_vault_b; // ✅ Fixed bug!
+    liquidity_pool_config.token_b_vault_bump = ctx.bumps.token_vault_b;
 
     msg!("Liquidity Pool Initialized Successfully!");
 

@@ -1,9 +1,7 @@
 use anchor_lang::prelude::*;
-use anchor_spl::token::{Mint, TokenAccount, Token};
+use anchor_spl::token::Token;
 
-use ephemeral_rollups_sdk::anchor::{commit, delegate, ephemeral};
-use ephemeral_rollups_sdk::cpi::DelegateConfig;
-use ephemeral_rollups_sdk::ephem::commit_and_undelegate_accounts;
+use ephemeral_rollups_sdk::anchor::commit;
 use ephemeral_rollups_sdk::ephem::{MagicInstructionBuilder, MagicAction, CallHandler, CommitType};
 use ephemeral_rollups_sdk::{ActionArgs, ShortAccountMeta};
 use anchor_lang::Discriminator;
@@ -248,20 +246,6 @@ pub struct CommitAndMintLpTokens<'info> {
         bump,
     )]
     pub transfer_authority: UncheckedAccount<'info>,
-
-    // #[account(
-    //     mut,
-    //     seeds = [b"lp_token_mint"],
-    //     bump
-    // )]
-    // pub lp_mint: Account<'info, Mint>,
-
-    // #[account(
-    //     mut,
-    //     associated_token::mint = lp_mint,
-    //     associated_token::authority = provider
-    // )]
-    // pub provider_lp_ata: Account<'info, TokenAccount>,
 
     pub lp_mint: UncheckedAccount<'info>,
 

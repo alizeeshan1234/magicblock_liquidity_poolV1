@@ -1,5 +1,3 @@
-//Pure state change in ER only
-
 use anchor_lang::prelude::*;
 
 use crate::state::liquidity_provider::{LiquidityPoolInfo, LiquidityProvider};
