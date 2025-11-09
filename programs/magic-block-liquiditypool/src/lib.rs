@@ -20,7 +20,7 @@ pub use state::*;
 use state::{pool::Pool, liquidity_provider::LiquidityProvider};
 
 
-declare_id!("4KFT732xW9xyieU1r6YcPx1FpDtP2gDWcMqoBGDfbnWH");
+declare_id!("pXp8wonDQc8Bq9khTb8xGv8sdspLct6qod24FmAJqHs");
 
 #[program]
 pub mod magic_block_liquiditypool {

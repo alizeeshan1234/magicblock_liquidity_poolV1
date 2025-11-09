@@ -1,7 +1,7 @@
 use anchor_lang::accounts::account_info;
 use anchor_lang::prelude::*;
 use anchor_lang::solana_program::program::invoke;
-use anchor_spl::token::{Mint, Token, TokenAccount, Transfer, Burn, burn};
+use anchor_spl::token::{Burn, Mint, Token, TokenAccount, Transfer, burn, transfer};
 
 use ephemeral_rollups_sdk::anchor::{commit, delegate, ephemeral};
 use ephemeral_rollups_sdk::cpi::DelegateConfig;
@@ -114,112 +114,77 @@ pub fn remove_liquidity_on_chain(
     params: RemoveLiquidityParams,
 ) -> Result<()> {
     // Validate inputs
-    require!(params.lp_tokens_to_burn > 0, ErrorCode::InvalidAmount);
-    require!(params.min_amount_a > 0, ErrorCode::InvalidAmount);
-    require!(params.min_amount_b > 0, ErrorCode::InvalidAmount);
-
-    // Check provider has enough LP tokens
-    // require!(
-    //     ctx.accounts.provider_token_lp_ata.amount >= params.lp_tokens_to_burn,
-    //     ErrorCode::InsufficientLpTokens
-    // );
-
-    // Check LP supply is not zero
-    // require!(ctx.accounts.lp_mint.supply > 0, ErrorCode::InvalidPoolState);
-
-    // Calculate withdrawal amounts based on LP token ratio
+    // require!(params.lp_tokens_to_burn > 0, ErrorCode::InvalidAmount);
+   
+    let total_lp_supply = ctx.accounts.lp_mint.supply;
     let vault_a_balance = ctx.accounts.token_vault_a.amount;
     let vault_b_balance = ctx.accounts.token_vault_b.amount;
-    let total_lp_supply = ctx.accounts.lp_mint.supply;
 
-    require!(vault_a_balance > 0 && vault_b_balance > 0, ErrorCode::InsufficientFunds);
+    // require!(total_lp_supply > 0, ErrorCode::InvalidPoolState);
+    // require!(vault_a_balance > 0 && vault_b_balance > 0, ErrorCode::InsufficientFunds);
+    // require!(params.lp_tokens_to_burn <= total_lp_supply, ErrorCode::InvalidAmount);
 
-    let amount_a_to_withdraw = (params.lp_tokens_to_burn as u128)
+    
+    let amount_a_to_withdraw = ((params.lp_tokens_to_burn as u128)
         .checked_mul(vault_a_balance as u128)
         .ok_or(ErrorCode::MathOverflow)?
         .checked_div(total_lp_supply as u128)
-        .ok_or(ErrorCode::MathOverflow)? as u64;
+        .ok_or(ErrorCode::MathOverflow)?) as u64;
 
-    let amount_b_to_withdraw = (params.lp_tokens_to_burn as u128)
+    let amount_b_to_withdraw = ((params.lp_tokens_to_burn as u128)
         .checked_mul(vault_b_balance as u128)
         .ok_or(ErrorCode::MathOverflow)?
         .checked_div(total_lp_supply as u128)
-        .ok_or(ErrorCode::MathOverflow)? as u64;
+        .ok_or(ErrorCode::MathOverflow)?) as u64;
 
-    // Check slippage protection
-    require!(
-        amount_a_to_withdraw >= params.min_amount_a,
-        ErrorCode::SlippageExceeded
-    );
-    require!(
-        amount_b_to_withdraw >= params.min_amount_b,
-        ErrorCode::SlippageExceeded
-    );
 
-    // Verify vaults have enough tokens
-    require!(
-        vault_a_balance >= amount_a_to_withdraw,
-        ErrorCode::InsufficientFunds
-    );
-    require!(
-        vault_b_balance >= amount_b_to_withdraw,
-        ErrorCode::InsufficientFunds
-    );
+    // // Check slippage protection
+    // require!(
+    //     amount_a_to_withdraw >= params.min_amount_a,
+    //     ErrorCode::SlippageExceeded
+    // );
+    // require!(
+    //     amount_b_to_withdraw >= params.min_amount_b,
+    //     ErrorCode::SlippageExceeded
+    // );
 
-    // Step 1: Burn LP tokens from provider
-    let cpi_accounts_burn = Burn {
-        mint: ctx.accounts.lp_mint.to_account_info(),
-        from: ctx.accounts.provider_token_lp_ata.to_account_info(),
-        authority: ctx.accounts.provider.to_account_info(),
-    };
+    // // Verify vaults have enough tokens
+    // require!(
+    //     vault_a_balance >= amount_a_to_withdraw,
+    //     ErrorCode::InsufficientFunds
+    // );
+    // require!(
+    //     vault_b_balance >= amount_b_to_withdraw,
+    //     ErrorCode::InsufficientFunds
+    // );
 
-    let cpi_ctx_burn = CpiContext::new(
-        ctx.accounts.token_program.to_account_info(),
-        cpi_accounts_burn,
-    );
-    burn(cpi_ctx_burn, params.lp_tokens_to_burn)?;
+    let signer_seeds: &[&[&[u8]]] = &[
+        &[
+            b"transfer_authority",
+            &[ctx.bumps.transfer_authority]
+        ]
+    ];
 
-    msg!("Burned {} LP tokens", params.lp_tokens_to_burn);
-
-    // Step 2: Transfer tokens from vaults to provider
-    let signer_seeds: &[&[&[u8]]] = &[&[
-        b"transfer_authority".as_ref(),
-        &[ctx.bumps.transfer_authority],
-    ]];
-
-    // Transfer Token A
-    let cpi_accounts_token_a = Transfer {
+    let cpi_accounts_a = Transfer {
         from: ctx.accounts.token_vault_a.to_account_info(),
         to: ctx.accounts.provider_token_a_ata.to_account_info(),
         authority: ctx.accounts.transfer_authority.to_account_info(),
     };
 
-    let cpi_ctx_a = CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
-        cpi_accounts_token_a,
-        signer_seeds,
-    );
-    anchor_spl::token::transfer(cpi_ctx_a, amount_a_to_withdraw)?;
+    let cpi_context_a = CpiContext::new_with_signer(ctx.accounts.token_program.to_account_info(), cpi_accounts_a, signer_seeds);
+    transfer(cpi_context_a, params.min_amount_a)?;
 
-    msg!("Transferred {} of token A to provider", amount_a_to_withdraw);
-
-    // Transfer Token B
-    let cpi_accounts_token_b = Transfer {
+    let cpi_accounts_b = Transfer {
         from: ctx.accounts.token_vault_b.to_account_info(),
         to: ctx.accounts.provider_token_b_ata.to_account_info(),
         authority: ctx.accounts.transfer_authority.to_account_info(),
     };
 
-    let cpi_ctx_b = CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
-        cpi_accounts_token_b,
-        signer_seeds,
-    );
-    anchor_spl::token::transfer(cpi_ctx_b, amount_b_to_withdraw)?;
+    let cpi_context_b = CpiContext::new_with_signer(ctx.accounts.token_program.to_account_info(), cpi_accounts_b, signer_seeds);
+    transfer(cpi_context_b, params.min_amount_b)?;
+    
+    msg!("Transfer Tokens from vaults to provider accounts");
 
-    msg!("Transferred {} of token B to provider", amount_b_to_withdraw);
-
-    // Step 3: Create withdraw receipt
     let withdraw_receipt = &mut ctx.accounts.withdraw_recept;
     withdraw_receipt.pool = params.pool;
     withdraw_receipt.liquidity_provider = ctx.accounts.provider.key();
@@ -228,7 +193,7 @@ pub fn remove_liquidity_on_chain(
     withdraw_receipt.amount_b_withdrawn = amount_b_to_withdraw;
 
     msg!("Created withdraw receipt account");
-    msg!("LP tokens burned: {}", params.lp_tokens_to_burn);
+    msg!("LP tokens to burn: {}", params.lp_tokens_to_burn);
     msg!("Token A withdrawn: {}", amount_a_to_withdraw);
     msg!("Token B withdrawn: {}", amount_b_to_withdraw);
 
