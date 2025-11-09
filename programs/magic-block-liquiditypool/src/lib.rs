@@ -61,9 +61,9 @@ pub mod magic_block_liquiditypool {
         instructions::add_liquidity_er::add_liquidity_er(ctx, params)
     }
 
-    // pub fn process_mint_lp_tokens(ctx: Context<MintLpTokens>, mint_amount: u64) -> Result<()> {
-    //     instructions::mint_lp_tokens::mint_lp_tokens(ctx, mint_amount)
-    // }
+    pub fn process_mint_lp_tokens(ctx: Context<MintLpTokens>, mint_amount: u64) -> Result<()> {
+        instructions::mint_lp_tokens::mint_lp_tokens(ctx, mint_amount)
+    }
 
     pub fn process_commit_and_mint_lp_tokens(ctx: Context<CommitAndMintLpTokens>) -> Result<()> {
 
@@ -145,11 +145,11 @@ pub mod magic_block_liquiditypool {
         instructions::remove_liquidity_er(ctx, params)
     }
 
-    // pub fn process_burn_lp_tokens(ctx: Context<BurnLpTokens>, burn_amount: u64) -> Result<()> {
-    //     instructions::burn_lp_tokens::burn_lp_tokens(ctx, burn_amount)
-    // }
+    pub fn process_burn_lp_tokens(ctx: Context<BurnLpTokens>, burn_amount: u64) -> Result<()> {
+        instructions::burn_lp_tokens::burn_lp_tokens(ctx, burn_amount)
+    }
 
-    pub fn process_commit_and_burn_lp_tokens(ctx: Context<CommitAndBurnMintLpTokens>) -> Result<()> {
+    pub fn process_commit_and_burn_lp_tokens(ctx: Context<CommitAndBurnLpTokens>) -> Result<()> {
 
         let withdraw_recept = &ctx.accounts.withdraw_recept;
 
@@ -279,7 +279,7 @@ pub struct CommitAndMintLpTokens<'info> {
 
 #[commit]
 #[derive(Accounts)]
-pub struct CommitAndBurnMintLpTokens<'info> {
+pub struct CommitAndBurnLpTokens<'info> {
     #[account(mut)]
     pub provider: Signer<'info>,
 
