@@ -4,7 +4,7 @@ use anchor_spl::token::{Mint, Token, TokenAccount, Burn};
 #[derive(Accounts)]
 pub struct BurnLpTokens<'info> {
     #[account(mut)]
-    pub provider: Signer<'info>,
+    pub provider: AccountInfo<'info>,
 
     #[account(
         mut,
