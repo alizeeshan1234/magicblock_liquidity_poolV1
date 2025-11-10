@@ -113,6 +113,11 @@ pub fn remove_liquidity_on_chain(
     let vault_a_balance = ctx.accounts.token_vault_a.amount;
     let vault_b_balance = ctx.accounts.token_vault_b.amount;
 
+    msg!("LP tokens to burn: {}", params.lp_tokens_to_burn);
+    msg!("Total LP supply: {}", total_lp_supply);
+    msg!("Vault A balance: {}", vault_a_balance);
+    msg!("Vault B balance: {}", vault_b_balance);
+
     // require!(total_lp_supply > 0, ErrorCode::InvalidPoolState);
     // require!(vault_a_balance > 0 && vault_b_balance > 0, ErrorCode::InsufficientFunds);
     // require!(params.lp_tokens_to_burn <= total_lp_supply, ErrorCode::InvalidAmount);

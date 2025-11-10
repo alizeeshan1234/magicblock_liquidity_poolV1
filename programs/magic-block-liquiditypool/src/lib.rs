@@ -18,7 +18,7 @@ pub use state::*;
 use state::{pool::Pool, liquidity_provider::LiquidityProvider};
 
 
-declare_id!("4bpfqjNj7J6iyBojxAAz1jf32bB5DZi3Szr4qj5f6Kg8");
+declare_id!("25DvMNLgJcNBxWzyJrr124D2JjirsJuJdWqJfsBeRyPd");
 
 #[program]
 pub mod magic_block_liquiditypool {
@@ -165,11 +165,7 @@ pub mod magic_block_liquiditypool {
         let accounts = vec![
             ShortAccountMeta {
                 pubkey: ctx.accounts.provider.key(),
-                is_writable: false
-            },
-            ShortAccountMeta {
-                pubkey: ctx.accounts.transfer_authority.key(),
-                is_writable: false,
+                is_writable: true,
             },
             ShortAccountMeta {
                 pubkey: ctx.accounts.lp_mint.key(),

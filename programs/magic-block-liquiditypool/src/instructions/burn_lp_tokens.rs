@@ -3,14 +3,8 @@ use anchor_spl::token::{Mint, Token, TokenAccount, Burn};
 
 #[derive(Accounts)]
 pub struct BurnLpTokens<'info> {
-    #[account()]
-    pub provider: AccountInfo<'info>,
-
-    #[account(
-        seeds = [b"transfer_authority"],
-        bump,
-    )]
-    pub transfer_authority: AccountInfo<'info>,
+    #[account(mut)]
+    pub provider: Signer<'info>,
 
     #[account(
         mut,
@@ -38,12 +32,6 @@ pub fn burn_lp_tokens(ctx: Context<BurnLpTokens>, burn_amount: u64) -> Result<()
 
     msg!("Burning {} LP tokens on-chain from provider", burn_amount);
 
-    let authority_seeds = &[
-        b"transfer_authority".as_ref(),
-        &[ctx.bumps.transfer_authority],
-    ];
-    let signer_seeds = &[&authority_seeds[..]];
-
     let cpi_accounts = Burn {
         mint: ctx.accounts.lp_mint.to_account_info(),
         from: ctx.accounts.provider_lp_ata.to_account_info(),
@@ -51,7 +39,7 @@ pub fn burn_lp_tokens(ctx: Context<BurnLpTokens>, burn_amount: u64) -> Result<()
     };
 
     let cpi_program = ctx.accounts.token_program.to_account_info();
-    let cpi_ctx = CpiContext::new_with_signer(cpi_program, cpi_accounts, signer_seeds);
+    let cpi_ctx = CpiContext::new(cpi_program, cpi_accounts);
 
     anchor_spl::token::burn(cpi_ctx, burn_amount)?;
 

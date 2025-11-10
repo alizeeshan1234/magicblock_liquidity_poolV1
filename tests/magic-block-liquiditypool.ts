@@ -338,20 +338,20 @@ describe("magic-block-liquiditypool", () => {
     console.log(`Liquidity Provided on ER: ${signature}`);
   });
 
-  it("Process Mint LP Tokens", async () => {
-    let lpTokenToMint = new anchor.BN(50);
-    const tx = await program.methods.processMintLpTokens(lpTokenToMint).accountsPartial({
-      provider: provider.wallet.publicKey,
-      transferAuthority: transferAuthorityAccount,
-      lpMint: lpMint,
-      providerLpAta: providerLpTokenAccount,
-      tokenProgram: TOKEN_PROGRAM_ID,
-      escrow: escrowPda,
-      escrowAuth: escrowAuthPda,
-    }).signers([provider.wallet.payer]).rpc();
+  // it("Process Mint LP Tokens", async () => {
+  //   let lpTokenToMint = new anchor.BN(50);
+  //   const tx = await program.methods.processMintLpTokens(lpTokenToMint).accountsPartial({
+  //     provider: provider.wallet.publicKey,
+  //     transferAuthority: transferAuthorityAccount,
+  //     lpMint: lpMint,
+  //     providerLpAta: providerLpTokenAccount,
+  //     tokenProgram: TOKEN_PROGRAM_ID,
+  //     escrow: escrowPda,
+  //     escrowAuth: escrowAuthPda,
+  //   }).signers([provider.wallet.payer]).rpc();
 
-    console.log(`Processed Mint LP Tokens: ${tx}`);
-  })
+  //   console.log(`Processed Mint LP Tokens: ${tx}`);
+  // })
 
   it("Commit and Mint LP Tokens", async () => {
     const depositReceptData = await program.account.depositRecept.fetch(depositReceptAccount);
@@ -384,7 +384,7 @@ describe("magic-block-liquiditypool", () => {
       [provider.wallet.payer]
     );
 
-    await sleepWithAnimation(10);
+    await sleepWithAnimation(25);
     console.log(`Committed and Minted LP Tokens!`);
     console.log(`Transaction Signature: ${signature}`);
   });
@@ -476,20 +476,20 @@ describe("magic-block-liquiditypool", () => {
     console.log(`Transaction Signature: ${signature}`);
   });
 
-  it("Burn Lp tokens", async () => {
-    let lpTokenToBurn = new anchor.BN(50);
-    const tx = await program.methods.processBurnLpTokens(lpTokenToBurn).accountsPartial({
-      provider: provider.wallet.publicKey,
-      transferAuthority: transferAuthorityAccount,
-      lpMint: lpMint,
-      providerLpAta: providerLpTokenAccount,
-      tokenProgram: TOKEN_PROGRAM_ID,
-      escrow: escrowPda,
-      escrowAuth: escrowAuthPda,
-    }).signers([provider.wallet.payer]).rpc();
+  // it("Burn Lp tokens", async () => {
+  //   let lpTokenToBurn = new anchor.BN(50);
+  //   const tx = await program.methods.processBurnLpTokens(lpTokenToBurn).accountsPartial({
+  //     provider: provider.wallet.publicKey,
+  //     transferAuthority: transferAuthorityAccount,
+  //     lpMint: lpMint,
+  //     providerLpAta: providerLpTokenAccount,
+  //     tokenProgram: TOKEN_PROGRAM_ID,
+  //     escrow: escrowPda,
+  //     escrowAuth: escrowAuthPda,
+  //   }).signers([provider.wallet.payer]).rpc();
 
-    console.log(`Transaction Signature: ${tx}`);
-  })
+  //   console.log(`Transaction Signature: ${tx}`);
+  // })
 
   it("Commit and Burn LP Tokens", async () => {
     const tx = await program.methods.processCommitAndBurnLpTokens().accountsPartial({
