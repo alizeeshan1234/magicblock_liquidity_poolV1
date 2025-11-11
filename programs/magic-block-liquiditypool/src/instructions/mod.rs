@@ -25,11 +25,11 @@ pub use mint_lp_tokens::*;
 pub mod commit_and_undelegate_deposit_receipt;
 pub use commit_and_undelegate_deposit_receipt::*;
 
-pub mod remove_liquidity_on_chain;
-pub use remove_liquidity_on_chain::*;
+pub mod burn_lp_tokens_onchain;
+pub use burn_lp_tokens_onchain::*;
 
 pub mod remove_liquidity_er;
 pub use remove_liquidity_er::*;
 
-pub mod burn_lp_tokens;
-pub use burn_lp_tokens::*;
+pub mod remove_liquidity_on_chain;
+pub use remove_liquidity_on_chain::*;

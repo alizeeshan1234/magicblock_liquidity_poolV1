@@ -5,22 +5,15 @@ use ephemeral_rollups_sdk::anchor::delegate;
 use ephemeral_rollups_sdk::cpi::DelegateConfig;
 use anchor_lang::Discriminator;
 
-
 use crate::error::ErrorCode;
 
 #[derive(Accounts)]
-pub struct RemoveLiquidityOnChain<'info> {
-    #[account(mut)]
-    pub provider: Signer<'info>,
+pub struct RemoveLiquidityOnchain<'info> {
+    #[account()]
+    pub provider: AccountInfo<'info>,
 
     pub mint_a: Account<'info, Mint>,
     pub mint_b: Account<'info, Mint>,
-
-    #[account(
-        seeds = [b"transfer_authority"],
-        bump,
-    )]
-    pub transfer_authority: UncheckedAccount<'info>,
 
     #[account(
         mut,
@@ -31,6 +24,12 @@ pub struct RemoveLiquidityOnChain<'info> {
         bump
     )]
     pub lp_mint: Account<'info, Mint>,
+
+    #[account(
+        seeds = [b"transfer_authority"],
+        bump,
+    )]
+    pub transfer_authority: AccountInfo<'info>,
 
     #[account(
         mut,
@@ -71,27 +70,8 @@ pub struct RemoveLiquidityOnChain<'info> {
     )]
     pub provider_token_lp_ata: Account<'info, TokenAccount>,
 
-    #[account(
-        init,
-        payer = provider,
-        space = 8 + WithdrawRecept::INIT_SPACE,
-        seeds = [b"withdraw_recept", provider.key().as_ref()],
-        bump,
-    )]
-    pub withdraw_recept: Account<'info, WithdrawRecept>,
-
     pub token_program: Program<'info, Token>,
     pub system_program: Program<'info, System>,
-}
-
-#[account]
-#[derive(Debug, InitSpace)]
-pub struct WithdrawRecept {
-    pub pool: Pubkey,
-    pub liquidity_provider: Pubkey,
-    pub lp_tokens_to_burn: u64,
-    pub amount_a_withdrawn: u64,
-    pub amount_b_withdrawn: u64,
 }
 
 #[derive(Clone, AnchorDeserialize, AnchorSerialize)]
@@ -99,141 +79,85 @@ pub struct RemoveLiquidityParams {
     pub lp_tokens_to_burn: u64,
     pub min_amount_a: u64,
     pub min_amount_b: u64,
-    pub pool: Pubkey,
+    pub pool: Pubkey
 }
 
-pub fn remove_liquidity_on_chain(
-    ctx: Context<RemoveLiquidityOnChain>,
-    params: RemoveLiquidityParams,
-) -> Result<()> {
-    // Validate inputs
-    // require!(params.lp_tokens_to_burn > 0, ErrorCode::InvalidAmount);
-   
+pub fn remove_liquidity_on_chain(ctx: Context<RemoveLiquidityOnchain>, params: RemoveLiquidityParams) -> Result<()> {
+
+    require!(params.lp_tokens_to_burn > 0, ErrorCode::InvalidAmount);
+    require!(params.min_amount_a > 0, ErrorCode::InvalidAmount);
+    require!(params.min_amount_b > 0, ErrorCode::InvalidAmount);
+
+    require!(
+        ctx.accounts.provider_token_lp_ata.amount >= params.lp_tokens_to_burn,
+        ErrorCode::InsufficientLpTokens
+    );
+
     let total_lp_supply = ctx.accounts.lp_mint.supply;
-    let vault_a_balance = ctx.accounts.token_vault_a.amount;
-    let vault_b_balance = ctx.accounts.token_vault_b.amount;
+    require!(total_lp_supply > 0, ErrorCode::InvalidPoolState);
 
-    msg!("LP tokens to burn: {}", params.lp_tokens_to_burn);
-    msg!("Total LP supply: {}", total_lp_supply);
-    msg!("Vault A balance: {}", vault_a_balance);
-    msg!("Vault B balance: {}", vault_b_balance);
-
-    // require!(total_lp_supply > 0, ErrorCode::InvalidPoolState);
-    // require!(vault_a_balance > 0 && vault_b_balance > 0, ErrorCode::InsufficientFunds);
-    // require!(params.lp_tokens_to_burn <= total_lp_supply, ErrorCode::InvalidAmount);
-
-    
-    let amount_a_to_withdraw = ((params.lp_tokens_to_burn as u128)
-        .checked_mul(vault_a_balance as u128)
+    let amount_a_to_withdraw = (params.lp_tokens_to_burn as u128)
+        .checked_mul(ctx.accounts.token_vault_a.amount as u128)
         .ok_or(ErrorCode::MathOverflow)?
         .checked_div(total_lp_supply as u128)
-        .ok_or(ErrorCode::MathOverflow)?) as u64;
+        .ok_or(ErrorCode::MathOverflow)? as u64;
 
-    let amount_b_to_withdraw = ((params.lp_tokens_to_burn as u128)
-        .checked_mul(vault_b_balance as u128)
+    let amount_b_to_withdraw = (params.lp_tokens_to_burn as u128)
+        .checked_mul(ctx.accounts.token_vault_b.amount as u128)
         .ok_or(ErrorCode::MathOverflow)?
         .checked_div(total_lp_supply as u128)
-        .ok_or(ErrorCode::MathOverflow)?) as u64;
+        .ok_or(ErrorCode::MathOverflow)? as u64;
 
+    require!(
+        amount_a_to_withdraw >= params.min_amount_a,
+        ErrorCode::SlippageExceeded
+    );
 
-    // // Check slippage protection
-    // require!(
-    //     amount_a_to_withdraw >= params.min_amount_a,
-    //     ErrorCode::SlippageExceeded
-    // );
-    // require!(
-    //     amount_b_to_withdraw >= params.min_amount_b,
-    //     ErrorCode::SlippageExceeded
-    // );
+    require!(
+        amount_b_to_withdraw >= params.min_amount_b,
+        ErrorCode::SlippageExceeded
+    );
 
-    // // Verify vaults have enough tokens
-    // require!(
-    //     vault_a_balance >= amount_a_to_withdraw,
-    //     ErrorCode::InsufficientFunds
-    // );
-    // require!(
-    //     vault_b_balance >= amount_b_to_withdraw,
-    //     ErrorCode::InsufficientFunds
-    // );
+    require!(
+        ctx.accounts.token_vault_a.amount >= amount_a_to_withdraw,
+        ErrorCode::InsufficientVaultBalance
+    );
+    require!(
+        ctx.accounts.token_vault_b.amount >= amount_b_to_withdraw,
+        ErrorCode::InsufficientVaultBalance
+    );    
 
-    let signer_seeds: &[&[&[u8]]] = &[
+    let authority_seeds: &[&[&[u8]]] = &[
         &[
             b"transfer_authority",
             &[ctx.bumps.transfer_authority]
         ]
     ];
 
-    let cpi_accounts_a = Transfer {
+    let cpi_program = ctx.accounts.token_program.to_account_info();
+
+    let cpi_accounts_token_a = Transfer {
         from: ctx.accounts.token_vault_a.to_account_info(),
         to: ctx.accounts.provider_token_a_ata.to_account_info(),
-        authority: ctx.accounts.transfer_authority.to_account_info(),
+        authority: ctx.accounts.transfer_authority.to_account_info()
     };
 
-    let cpi_context_a = CpiContext::new_with_signer(ctx.accounts.token_program.to_account_info(), cpi_accounts_a, signer_seeds);
+    let cpi_context_a = CpiContext::new_with_signer(cpi_program.clone(), cpi_accounts_token_a, authority_seeds);
+
     transfer(cpi_context_a, amount_a_to_withdraw)?;
+    msg!("Transferred {} of Token A from Vault to Provider", amount_a_to_withdraw);
 
     let cpi_accounts_b = Transfer {
         from: ctx.accounts.token_vault_b.to_account_info(),
         to: ctx.accounts.provider_token_b_ata.to_account_info(),
-        authority: ctx.accounts.transfer_authority.to_account_info(),
+        authority: ctx.accounts.transfer_authority.to_account_info()
     };
 
-    let cpi_context_b = CpiContext::new_with_signer(ctx.accounts.token_program.to_account_info(), cpi_accounts_b, signer_seeds);
+    let cpi_context_b = CpiContext::new_with_signer(cpi_program, cpi_accounts_b, authority_seeds);
+
     transfer(cpi_context_b, amount_b_to_withdraw)?;
-    
-    msg!("Transfer Tokens from vaults to provider accounts");
+    msg!("Transferred {} of Token B from Vault to Provider", amount_a_to_withdraw);
 
-    let withdraw_receipt = &mut ctx.accounts.withdraw_recept;
-    withdraw_receipt.pool = params.pool;
-    withdraw_receipt.liquidity_provider = ctx.accounts.provider.key();
-    withdraw_receipt.lp_tokens_to_burn = params.lp_tokens_to_burn;
-    withdraw_receipt.amount_a_withdrawn = amount_a_to_withdraw;
-    withdraw_receipt.amount_b_withdrawn = amount_b_to_withdraw;
-
-    msg!("Created withdraw receipt account");
-    msg!("LP tokens to burn: {}", params.lp_tokens_to_burn);
-    msg!("Token A withdrawn: {}", amount_a_to_withdraw);
-    msg!("Token B withdrawn: {}", amount_b_to_withdraw);
-
-    Ok(())
-}
-
-#[delegate]
-#[derive(Accounts)]
-pub struct DelegateRemoveLiquidityReceipt<'info> {
-    #[account(mut)]
-    pub provider: Signer<'info>,
-
-    #[account(
-        mut,
-        del,
-        seeds = [b"withdraw_recept", provider.key().as_ref()],
-        bump,
-    )]
-    pub withdraw_recept: Account<'info, WithdrawRecept>,
-}
-
-pub fn delegate_remove_liquidity_receipt(
-    ctx: Context<DelegateRemoveLiquidityReceipt>,
-    commit_frequency: u32,
-    validator_key: Pubkey,
-) -> Result<()> {
-    let delegate_config = DelegateConfig {
-        commit_frequency_ms: commit_frequency,
-        validator: Some(validator_key),
-    };
-
-    let provider = ctx.accounts.provider.key();
-    let seeds = &[b"withdraw_recept", provider.as_ref()];
-
-    ctx.accounts.delegate_withdraw_recept(
-        &ctx.accounts.provider,
-        seeds,
-        delegate_config,
-    )?;
-
-    msg!("Withdraw receipt delegated successfully!");
-    msg!("Receipt: {:?}", ctx.accounts.withdraw_recept);
-
+    msg!("Liquidity removal on-chain successful!");
     Ok(())
 }

@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/magic_block_liquiditypool.json`.
  */
 export type MagicBlockLiquiditypool = {
-  "address": "8Qw2feKr3TTuAt58wnHnWNFJNPrghLddYrosT7X8vLMB",
+  "address": "9rRS37ksrHeaKbtv1qSXdwq8SXJZsQ28mBeKtJL7Mz9w",
   "metadata": {
     "name": "magicBlockLiquiditypool",
     "version": "0.1.0",
@@ -147,7 +147,8 @@ export type MagicBlockLiquiditypool = {
       "accounts": [
         {
           "name": "provider",
-          "writable": true
+          "writable": true,
+          "signer": true
         },
         {
           "name": "lpMint",
@@ -266,127 +267,27 @@ export type MagicBlockLiquiditypool = {
           }
         },
         {
-          "name": "tokenProgram",
-          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-        },
-        {
-          "name": "escrow"
-        },
-        {
-          "name": "escrowAuth"
-        }
-      ],
-      "args": [
-        {
-          "name": "burnAmount",
-          "type": "u64"
-        }
-      ]
-    },
-    {
-      "name": "processCommitAndBurnLpTokens",
-      "discriminator": [
-        92,
-        125,
-        246,
-        237,
-        120,
-        164,
-        226,
-        112
-      ],
-      "accounts": [
-        {
-          "name": "provider",
-          "writable": true,
-          "signer": true
-        },
-        {
-          "name": "pool",
+          "name": "burnLpTokensRecept",
           "writable": true,
           "pda": {
             "seeds": [
               {
                 "kind": "const",
                 "value": [
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "pool.name",
-                "account": "pool"
-              }
-            ]
-          }
-        },
-        {
-          "name": "liquidityProvider",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
+                  98,
+                  117,
+                  114,
+                  110,
+                  95,
                   108,
-                  105,
-                  113,
-                  117,
-                  105,
-                  100,
-                  105,
-                  116,
-                  121,
-                  95,
                   112,
-                  114,
+                  95,
+                  116,
                   111,
-                  118,
-                  105,
-                  100,
+                  107,
                   101,
-                  114,
-                  95,
-                  97,
-                  99,
-                  99,
-                  111,
-                  117,
                   110,
-                  116,
-                  95,
-                  105,
-                  110,
-                  102,
-                  111
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "provider"
-              }
-            ]
-          }
-        },
-        {
-          "name": "withdrawRecept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  119,
-                  105,
-                  116,
-                  104,
-                  100,
-                  114,
-                  97,
-                  119,
+                  115,
                   95,
                   114,
                   101,
@@ -404,54 +305,24 @@ export type MagicBlockLiquiditypool = {
           }
         },
         {
-          "name": "transferAuthority",
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  116,
-                  114,
-                  97,
-                  110,
-                  115,
-                  102,
-                  101,
-                  114,
-                  95,
-                  97,
-                  117,
-                  116,
-                  104,
-                  111,
-                  114,
-                  105,
-                  116,
-                  121
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "lpMint"
-        },
-        {
-          "name": "providerLpAta"
-        },
-        {
           "name": "tokenProgram",
           "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
         },
         {
-          "name": "magicContext",
-          "writable": true
-        },
-        {
-          "name": "magicProgram"
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
         }
       ],
-      "args": []
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "burnLpTokensParams"
+            }
+          }
+        }
+      ]
     },
     {
       "name": "processCommitAndMintLpTokens",
@@ -623,6 +494,204 @@ export type MagicBlockLiquiditypool = {
       "args": []
     },
     {
+      "name": "processCommitAndRemoveLiquidity",
+      "discriminator": [
+        153,
+        235,
+        28,
+        245,
+        109,
+        238,
+        178,
+        219
+      ],
+      "accounts": [
+        {
+          "name": "provider",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mintA"
+        },
+        {
+          "name": "mintB"
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.name",
+                "account": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "liquidityProvider",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  113,
+                  117,
+                  105,
+                  100,
+                  105,
+                  116,
+                  121,
+                  95,
+                  112,
+                  114,
+                  111,
+                  118,
+                  105,
+                  100,
+                  101,
+                  114,
+                  95,
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "provider"
+              }
+            ]
+          }
+        },
+        {
+          "name": "burnLpTokensRecept",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  114,
+                  110,
+                  95,
+                  108,
+                  112,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  115,
+                  95,
+                  114,
+                  101,
+                  99,
+                  101,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "provider"
+              }
+            ]
+          }
+        },
+        {
+          "name": "transferAuthority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  110,
+                  115,
+                  102,
+                  101,
+                  114,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lpMint"
+        },
+        {
+          "name": "tokenVaultA"
+        },
+        {
+          "name": "tokenVaultB"
+        },
+        {
+          "name": "providerTokenAAta"
+        },
+        {
+          "name": "providerTokenBAta"
+        },
+        {
+          "name": "providerLpAta"
+        },
+        {
+          "name": "tokenProgram",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "magicContext",
+          "writable": true
+        },
+        {
+          "name": "magicProgram"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "processDelegateAddLiquidityReceipt",
       "discriminator": [
         197,
@@ -664,38 +733,38 @@ export type MagicBlockLiquiditypool = {
             "program": {
               "kind": "const",
               "value": [
-                110,
-                35,
-                65,
-                240,
-                53,
-                161,
-                31,
+                131,
+                134,
+                148,
+                124,
+                143,
+                139,
+                73,
+                221,
+                222,
+                222,
+                166,
+                17,
+                243,
                 185,
-                98,
-                85,
-                196,
-                230,
-                175,
-                80,
+                122,
+                78,
+                132,
+                149,
+                192,
+                55,
+                115,
                 54,
-                69,
-                42,
-                110,
-                71,
-                170,
-                196,
+                27,
+                146,
                 227,
-                114,
-                190,
-                190,
-                117,
-                212,
-                41,
-                79,
-                80,
-                29,
-                54
+                230,
+                55,
+                67,
+                125,
+                136,
+                17,
+                42
               ]
             }
           }
@@ -804,7 +873,218 @@ export type MagicBlockLiquiditypool = {
         },
         {
           "name": "ownerProgram",
-          "address": "8Qw2feKr3TTuAt58wnHnWNFJNPrghLddYrosT7X8vLMB"
+          "address": "9rRS37ksrHeaKbtv1qSXdwq8SXJZsQ28mBeKtJL7Mz9w"
+        },
+        {
+          "name": "delegationProgram",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "commitFrequency",
+          "type": "u32"
+        },
+        {
+          "name": "validatorKey",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "processDelegateBurnLpTokensRecept",
+      "discriminator": [
+        142,
+        197,
+        199,
+        155,
+        51,
+        202,
+        221,
+        30
+      ],
+      "accounts": [
+        {
+          "name": "provider",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "bufferBurnLpTokenRecept",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "burnLpTokenRecept"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                131,
+                134,
+                148,
+                124,
+                143,
+                139,
+                73,
+                221,
+                222,
+                222,
+                166,
+                17,
+                243,
+                185,
+                122,
+                78,
+                132,
+                149,
+                192,
+                55,
+                115,
+                54,
+                27,
+                146,
+                227,
+                230,
+                55,
+                67,
+                125,
+                136,
+                17,
+                42
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegationRecordBurnLpTokenRecept",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "burnLpTokenRecept"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegationProgram"
+            }
+          }
+        },
+        {
+          "name": "delegationMetadataBurnLpTokenRecept",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "burnLpTokenRecept"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegationProgram"
+            }
+          }
+        },
+        {
+          "name": "burnLpTokenRecept",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  114,
+                  110,
+                  95,
+                  108,
+                  112,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  115,
+                  95,
+                  114,
+                  101,
+                  99,
+                  101,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "provider"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ownerProgram",
+          "address": "9rRS37ksrHeaKbtv1qSXdwq8SXJZsQ28mBeKtJL7Mz9w"
         },
         {
           "name": "delegationProgram",
@@ -868,38 +1148,38 @@ export type MagicBlockLiquiditypool = {
             "program": {
               "kind": "const",
               "value": [
-                110,
-                35,
-                65,
-                240,
-                53,
-                161,
-                31,
+                131,
+                134,
+                148,
+                124,
+                143,
+                139,
+                73,
+                221,
+                222,
+                222,
+                166,
+                17,
+                243,
                 185,
-                98,
-                85,
-                196,
-                230,
-                175,
-                80,
+                122,
+                78,
+                132,
+                149,
+                192,
+                55,
+                115,
                 54,
-                69,
-                42,
-                110,
-                71,
-                170,
-                196,
+                27,
+                146,
                 227,
-                114,
-                190,
-                190,
-                117,
-                212,
-                41,
-                79,
-                80,
-                29,
-                54
+                230,
+                55,
+                67,
+                125,
+                136,
+                17,
+                42
               ]
             }
           }
@@ -1025,7 +1305,7 @@ export type MagicBlockLiquiditypool = {
         },
         {
           "name": "ownerProgram",
-          "address": "8Qw2feKr3TTuAt58wnHnWNFJNPrghLddYrosT7X8vLMB"
+          "address": "9rRS37ksrHeaKbtv1qSXdwq8SXJZsQ28mBeKtJL7Mz9w"
         },
         {
           "name": "delegationProgram",
@@ -1089,38 +1369,38 @@ export type MagicBlockLiquiditypool = {
             "program": {
               "kind": "const",
               "value": [
-                110,
-                35,
-                65,
-                240,
-                53,
-                161,
-                31,
+                131,
+                134,
+                148,
+                124,
+                143,
+                139,
+                73,
+                221,
+                222,
+                222,
+                166,
+                17,
+                243,
                 185,
-                98,
-                85,
-                196,
-                230,
-                175,
-                80,
+                122,
+                78,
+                132,
+                149,
+                192,
+                55,
+                115,
                 54,
-                69,
-                42,
-                110,
-                71,
-                170,
-                196,
+                27,
+                146,
                 227,
-                114,
-                190,
-                190,
-                117,
-                212,
-                41,
-                79,
-                80,
-                29,
-                54
+                230,
+                55,
+                67,
+                125,
+                136,
+                17,
+                42
               ]
             }
           }
@@ -1220,212 +1500,7 @@ export type MagicBlockLiquiditypool = {
         },
         {
           "name": "ownerProgram",
-          "address": "8Qw2feKr3TTuAt58wnHnWNFJNPrghLddYrosT7X8vLMB"
-        },
-        {
-          "name": "delegationProgram",
-          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
-        },
-        {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        }
-      ],
-      "args": [
-        {
-          "name": "commitFrequency",
-          "type": "u32"
-        },
-        {
-          "name": "validatorKey",
-          "type": "pubkey"
-        }
-      ]
-    },
-    {
-      "name": "processDelegateRemoveLiquidityReceipt",
-      "discriminator": [
-        114,
-        17,
-        125,
-        50,
-        12,
-        224,
-        117,
-        248
-      ],
-      "accounts": [
-        {
-          "name": "provider",
-          "writable": true,
-          "signer": true
-        },
-        {
-          "name": "bufferWithdrawRecept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  98,
-                  117,
-                  102,
-                  102,
-                  101,
-                  114
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "withdrawRecept"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                110,
-                35,
-                65,
-                240,
-                53,
-                161,
-                31,
-                185,
-                98,
-                85,
-                196,
-                230,
-                175,
-                80,
-                54,
-                69,
-                42,
-                110,
-                71,
-                170,
-                196,
-                227,
-                114,
-                190,
-                190,
-                117,
-                212,
-                41,
-                79,
-                80,
-                29,
-                54
-              ]
-            }
-          }
-        },
-        {
-          "name": "delegationRecordWithdrawRecept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  100,
-                  101,
-                  108,
-                  101,
-                  103,
-                  97,
-                  116,
-                  105,
-                  111,
-                  110
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "withdrawRecept"
-              }
-            ],
-            "program": {
-              "kind": "account",
-              "path": "delegationProgram"
-            }
-          }
-        },
-        {
-          "name": "delegationMetadataWithdrawRecept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  100,
-                  101,
-                  108,
-                  101,
-                  103,
-                  97,
-                  116,
-                  105,
-                  111,
-                  110,
-                  45,
-                  109,
-                  101,
-                  116,
-                  97,
-                  100,
-                  97,
-                  116,
-                  97
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "withdrawRecept"
-              }
-            ],
-            "program": {
-              "kind": "account",
-              "path": "delegationProgram"
-            }
-          }
-        },
-        {
-          "name": "withdrawRecept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  119,
-                  105,
-                  116,
-                  104,
-                  100,
-                  114,
-                  97,
-                  119,
-                  95,
-                  114,
-                  101,
-                  99,
-                  101,
-                  112,
-                  116
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "provider"
-              }
-            ]
-          }
-        },
-        {
-          "name": "ownerProgram",
-          "address": "8Qw2feKr3TTuAt58wnHnWNFJNPrghLddYrosT7X8vLMB"
+          "address": "9rRS37ksrHeaKbtv1qSXdwq8SXJZsQ28mBeKtJL7Mz9w"
         },
         {
           "name": "delegationProgram",
@@ -2475,20 +2550,49 @@ export type MagicBlockLiquiditypool = {
           }
         },
         {
+          "name": "burnLpTokensRecept",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  114,
+                  110,
+                  95,
+                  108,
+                  112,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  115,
+                  95,
+                  114,
+                  101,
+                  99,
+                  101,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "provider"
+              }
+            ]
+          }
+        },
+        {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
         }
       ],
-      "args": [
-        {
-          "name": "params",
-          "type": {
-            "defined": {
-              "name": "removeLiquidityErParams"
-            }
-          }
-        }
-      ]
+      "args": []
     },
     {
       "name": "processRemoveLiquidityOnChain",
@@ -2504,15 +2608,39 @@ export type MagicBlockLiquiditypool = {
       ],
       "accounts": [
         {
-          "name": "provider",
-          "writable": true,
-          "signer": true
+          "name": "provider"
         },
         {
           "name": "mintA"
         },
         {
           "name": "mintB"
+        },
+        {
+          "name": "lpMint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              }
+            ]
+          }
         },
         {
           "name": "transferAuthority",
@@ -2539,32 +2667,6 @@ export type MagicBlockLiquiditypool = {
                   105,
                   116,
                   121
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "lpMint",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  108,
-                  112,
-                  95,
-                  116,
-                  111,
-                  107,
-                  101,
-                  110,
-                  95,
-                  109,
-                  105,
-                  110,
-                  116
                 ]
               }
             ]
@@ -2905,38 +3007,6 @@ export type MagicBlockLiquiditypool = {
           }
         },
         {
-          "name": "withdrawRecept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  119,
-                  105,
-                  116,
-                  104,
-                  100,
-                  114,
-                  97,
-                  119,
-                  95,
-                  114,
-                  101,
-                  99,
-                  101,
-                  112,
-                  116
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "provider"
-              }
-            ]
-          }
-        },
-        {
           "name": "tokenProgram",
           "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
         },
@@ -2958,6 +3028,19 @@ export type MagicBlockLiquiditypool = {
     }
   ],
   "accounts": [
+    {
+      "name": "burnLpTokensRecept",
+      "discriminator": [
+        6,
+        152,
+        44,
+        101,
+        119,
+        233,
+        114,
+        15
+      ]
+    },
     {
       "name": "depositRecept",
       "discriminator": [
@@ -2995,19 +3078,6 @@ export type MagicBlockLiquiditypool = {
         177,
         109,
         188
-      ]
-    },
-    {
-      "name": "withdrawRecept",
-      "discriminator": [
-        19,
-        242,
-        190,
-        118,
-        68,
-        48,
-        37,
-        220
       ]
     }
   ],
@@ -3072,6 +3142,26 @@ export type MagicBlockLiquiditypool = {
     {
       "code": 6014,
       "name": "insufficientLiquidity"
+    },
+    {
+      "code": 6015,
+      "name": "poolNotFound"
+    },
+    {
+      "code": 6016,
+      "name": "insufficientVaultBalance"
+    },
+    {
+      "code": 6017,
+      "name": "invalidPool"
+    },
+    {
+      "code": 6018,
+      "name": "unauthorizedProvider"
+    },
+    {
+      "code": 6019,
+      "name": "insufficientLpSupply"
     }
   ],
   "types": [
@@ -3139,6 +3229,58 @@ export type MagicBlockLiquiditypool = {
           {
             "name": "feeRecipient",
             "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "burnLpTokensParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "lpTokenBurnAmount",
+            "type": "u64"
+          },
+          {
+            "name": "minAmountA",
+            "type": "u64"
+          },
+          {
+            "name": "minAmountB",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "burnLpTokensRecept",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "liquidityProvider",
+            "type": "pubkey"
+          },
+          {
+            "name": "lpTokenBurnAmount",
+            "type": "u64"
+          },
+          {
+            "name": "minAmountA",
+            "type": "u64"
+          },
+          {
+            "name": "minAmountB",
+            "type": "u64"
           }
         ]
       }
@@ -3397,30 +3539,6 @@ export type MagicBlockLiquiditypool = {
       }
     },
     {
-      "name": "removeLiquidityErParams",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "user",
-            "type": "pubkey"
-          },
-          {
-            "name": "lpTokens",
-            "type": "u64"
-          },
-          {
-            "name": "minAmountA",
-            "type": "u64"
-          },
-          {
-            "name": "minAmountB",
-            "type": "u64"
-          }
-        ]
-      }
-    },
-    {
       "name": "removeLiquidityParams",
       "type": {
         "kind": "struct",
@@ -3440,34 +3558,6 @@ export type MagicBlockLiquiditypool = {
           {
             "name": "pool",
             "type": "pubkey"
-          }
-        ]
-      }
-    },
-    {
-      "name": "withdrawRecept",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "pool",
-            "type": "pubkey"
-          },
-          {
-            "name": "liquidityProvider",
-            "type": "pubkey"
-          },
-          {
-            "name": "lpTokensToBurn",
-            "type": "u64"
-          },
-          {
-            "name": "amountAWithdrawn",
-            "type": "u64"
-          },
-          {
-            "name": "amountBWithdrawn",
-            "type": "u64"
           }
         ]
       }

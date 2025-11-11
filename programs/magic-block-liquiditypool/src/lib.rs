@@ -18,7 +18,7 @@ pub use state::*;
 use state::{pool::Pool, liquidity_provider::LiquidityProvider};
 
 
-declare_id!("8Qw2feKr3TTuAt58wnHnWNFJNPrghLddYrosT7X8vLMB");
+declare_id!("9rRS37ksrHeaKbtv1qSXdwq8SXJZsQ28mBeKtJL7Mz9w");
 
 #[program]
 pub mod magic_block_liquiditypool {
@@ -128,62 +128,95 @@ pub mod magic_block_liquiditypool {
         Ok(())
     }
 
-    pub fn process_remove_liquidity_on_chain(
-        ctx: Context<RemoveLiquidityOnChain>, 
-        params: RemoveLiquidityParams
-    ) -> Result<()> {
+    pub fn process_burn_lp_tokens(ctx: Context<BurnLpTokens>, params: BurnLpTokensParams) -> Result<()> {
+        instructions::burn_lp_tokens_onchain::burn_lp_tokens(ctx, params)
+    }
+
+    pub fn process_delegate_burn_lp_tokens_recept(ctx: Context<DelegateBurnRecept>, commit_frequency: u32, validator_key: Pubkey) -> Result<()> {
+        instructions::burn_lp_tokens_onchain::delegate_burn_lp_token_recept(ctx, commit_frequency, validator_key)
+    }
+
+    pub fn process_remove_liquidity_er(ctx: Context<RemoveLiquidityER>) -> Result<()> {
+        instructions::remove_liquidity_er(ctx)
+    }
+
+    pub fn process_remove_liquidity_on_chain(ctx: Context<RemoveLiquidityOnchain>, params: RemoveLiquidityParams) -> Result<()> {
         instructions::remove_liquidity_on_chain::remove_liquidity_on_chain(ctx, params)
     }
 
-    pub fn process_delegate_remove_liquidity_receipt(ctx: Context<DelegateRemoveLiquidityReceipt>, commit_frequency: u32, validator_key: Pubkey) -> Result<()> {
-        instructions::remove_liquidity_on_chain::delegate_remove_liquidity_receipt(ctx, commit_frequency, validator_key)
-    }
+    pub fn process_commit_and_remove_liquidity(ctx: Context<CommitAndRemoveLiquidity>) -> Result<()> {
 
-    pub fn process_remove_liquidity_er(ctx: Context<RemoveLiquidityER>, params: RemoveLiquidityErParams) -> Result<()> {
-        instructions::remove_liquidity_er(ctx, params)
-    }
-
-    pub fn process_burn_lp_tokens(ctx: Context<BurnLpTokens>, burn_amount: u64) -> Result<()> {
-        instructions::burn_lp_tokens::burn_lp_tokens(ctx, burn_amount)
-    }
-
-    pub fn process_commit_and_burn_lp_tokens(ctx: Context<CommitAndBurnLpTokens>) -> Result<()> {
-
-        let withdraw_recept = &ctx.accounts.withdraw_recept;
+        let burn_lp_tokens_recept = &ctx.accounts.burn_lp_tokens_recept;
 
         let instruction_data = anchor_lang::InstructionData::data(
-            &crate::instruction::ProcessBurnLpTokens {
-                burn_amount: withdraw_recept.lp_tokens_to_burn
+            &crate::instruction::ProcessRemoveLiquidityOnChain {
+                params: RemoveLiquidityParams {
+                    lp_tokens_to_burn: burn_lp_tokens_recept.lp_token_burn_amount,
+                    min_amount_a: burn_lp_tokens_recept.min_amount_a,
+                    min_amount_b: burn_lp_tokens_recept.min_amount_b,
+                    pool: burn_lp_tokens_recept.pool
+                }
             }
         );
 
         let action_args = ActionArgs {
             escrow_index: 0,
-            data: instruction_data
+            data: instruction_data,
         };
 
         let accounts = vec![
             ShortAccountMeta {
                 pubkey: ctx.accounts.provider.key(),
-                is_writable: true,
+                is_writable: false,
+            },
+            ShortAccountMeta {
+                pubkey: ctx.accounts.mint_a.key(),
+                is_writable: false,
+            },
+            ShortAccountMeta {
+                pubkey: ctx.accounts.mint_b.key(),
+                is_writable: false,
             },
             ShortAccountMeta {
                 pubkey: ctx.accounts.lp_mint.key(),
                 is_writable: true,
             },
             ShortAccountMeta {
+                pubkey: ctx.accounts.transfer_authority.key(),
+                is_writable: false,
+            },ShortAccountMeta {
+                pubkey: ctx.accounts.token_vault_a.key(),
+                is_writable: true,
+            },
+            ShortAccountMeta {
+                pubkey: ctx.accounts.token_vault_b.key(),
+                is_writable: true,
+            },
+            ShortAccountMeta {
+                pubkey: ctx.accounts.provider_token_a_ata.key(),
+                is_writable: true,
+            },
+            ShortAccountMeta {
+                pubkey: ctx.accounts.provider_token_b_ata.key(),
+                is_writable: true,
+            },
+            ShortAccountMeta {
                 pubkey: ctx.accounts.provider_lp_ata.key(),
-                is_writable: true
+                is_writable: true,
             },
             ShortAccountMeta {
                 pubkey: ctx.accounts.token_program.key(),
-                is_writable: false
-            }
+                is_writable: false,
+            },
+            ShortAccountMeta {
+                pubkey: ctx.accounts.system_program.key(),
+                is_writable: false,
+            },
         ];
 
         let call_handler = CallHandler {
             args: action_args,
-            compute_units: 200_000,
+            compute_units: 200_000, 
             escrow_authority: ctx.accounts.provider.to_account_info(),
             destination_program: crate::ID,
             accounts
@@ -197,17 +230,17 @@ pub mod magic_block_liquiditypool {
                 commited_accounts: vec![
                     ctx.accounts.pool.to_account_info(),
                     ctx.accounts.liquidity_provider.to_account_info(),
-                    ctx.accounts.withdraw_recept.to_account_info(),
+                    ctx.accounts.burn_lp_tokens_recept.to_account_info(),
                 ],
                 call_handlers: vec![call_handler]
             })
         };
-
+    
         magic_builder.build_and_invoke()?;
 
         Ok(())
     }
-
+    
 }
 
 #[commit]
@@ -259,9 +292,12 @@ pub struct CommitAndMintLpTokens<'info> {
 
 #[commit]
 #[derive(Accounts)]
-pub struct CommitAndBurnLpTokens<'info> {
+pub struct CommitAndRemoveLiquidity<'info> {
     #[account(mut)]
     pub provider: Signer<'info>,
+
+    pub mint_a: UncheckedAccount<'info>,
+    pub mint_b: UncheckedAccount<'info>,
 
     #[account(
         mut,
@@ -270,7 +306,7 @@ pub struct CommitAndBurnLpTokens<'info> {
     )]
     pub pool: Account<'info, Pool>,
 
-     #[account(
+    #[account(
         mut,
         seeds = [b"liquidity_provider_account_info", provider.key().as_ref()],
         bump,
@@ -279,10 +315,10 @@ pub struct CommitAndBurnLpTokens<'info> {
 
     #[account(
         mut,
-        seeds = [b"withdraw_recept", provider.key().as_ref()],
-        bump,
+        seeds = [b"burn_lp_tokens_recept", provider.key().as_ref()],
+        bump
     )]
-    pub withdraw_recept: Account<'info, WithdrawRecept>,
+    pub burn_lp_tokens_recept: Account<'info, BurnLpTokensRecept>,
 
     #[account(
         seeds = [b"transfer_authority"],
@@ -292,11 +328,21 @@ pub struct CommitAndBurnLpTokens<'info> {
 
     pub lp_mint: UncheckedAccount<'info>,
 
+    pub token_vault_a: UncheckedAccount<'info>,
+
+    pub token_vault_b: UncheckedAccount<'info>,
+
+    pub provider_token_a_ata: UncheckedAccount<'info>,
+
+    pub provider_token_b_ata: UncheckedAccount<'info>,
+
     pub provider_lp_ata: UncheckedAccount<'info>,
 
     pub token_program: Program<'info, Token>,
 
-     /// CHECK: Magic context account
+    pub system_program: Program<'info, System>,
+
+    /// CHECK: Magic context account
     #[account(mut)]
     pub magic_context: UncheckedAccount<'info>,
     

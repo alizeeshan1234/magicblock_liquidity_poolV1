@@ -53,7 +53,7 @@ describe("magic-block-liquiditypool", () => {
   let providerLpTokenAccount: PublicKey;
 
   let depositReceptAccount: PublicKey;
-  let withdrawReceptAccount: PublicKey;
+  let burnLpTokenReceptAccount: PublicKey;
 
   console.log(provider.wallet.publicKey);
 
@@ -168,8 +168,8 @@ describe("magic-block-liquiditypool", () => {
       program.programId
     );
 
-    [withdrawReceptAccount] = PublicKey.findProgramAddressSync(
-      [Buffer.from("withdraw_recept"), provider.wallet.publicKey.toBuffer()],
+    [burnLpTokenReceptAccount] = PublicKey.findProgramAddressSync(
+      [Buffer.from("burn_lp_tokens_recept"), provider.wallet.publicKey.toBuffer()],
       program.programId
     );
 
@@ -389,130 +389,95 @@ describe("magic-block-liquiditypool", () => {
     console.log(`Transaction Signature: ${signature}`);
   });
 
-  it("Process Remove Liquidity OnChain", async () => {
-    const lpBalance = await provider.connection.getTokenAccountBalance(providerLpTokenAccount);
-    console.log("Provider LP token balance before removal:", lpBalance.value.amount);
-  
-    const vaultABalance = await provider.connection.getTokenAccountBalance(tokenVaultAaccount);
-    const vaultBBalance = await provider.connection.getTokenAccountBalance(tokenVaultBaccount);
-    console.log("Vault A balance:", vaultABalance.value.amount);
-    console.log("Vault B balance:", vaultBBalance.value.amount);
-
-    let removeLiquidityParams = {
-      lpTokensToBurn: new anchor.BN(5),
-      minAmountA: new anchor.BN(2),
-      minAmountB: new anchor.BN(2),
-      pool: poolAccount
+  it("Process Burn Lp tokens", async () => {
+    let burnLpTokensParams = {
+      pool: poolAccount,
+      lpTokenBurnAmount: new anchor.BN(5),
+      minAmountA: new anchor.BN(5),
+      minAmountB: new anchor.BN(5)
     };
 
-    let tx = await program.methods.processRemoveLiquidityOnChain(removeLiquidityParams).accountsPartial({
+    const tx = await program.methods.processBurnLpTokens(burnLpTokensParams).accountsPartial({
+      provider: provider.wallet.publicKey,
+      lpMint: lpMint,
+      providerLpAta: providerLpTokenAccount,
+      burnLpTokensRecept: burnLpTokenReceptAccount,
+      tokenProgram: TOKEN_PROGRAM_ID,
+      systemProgram: SystemProgram.programId
+    }).signers([provider.wallet.payer]).rpc();
+
+    console.log(`Transaction Signature: ${tx}`);
+  });
+
+  it("Delegate Burn LP tokens recept", async () => {
+    let validatorKey = await getClosestValidator(routerConnection);
+    let commitFrequency = 30000;
+
+    const tx = await program.methods.processDelegateBurnLpTokensRecept(commitFrequency, validatorKey).accountsPartial({
+      provider: provider.wallet.publicKey,
+      burnLpTokenRecept: burnLpTokenReceptAccount
+    }).transaction();
+
+    const signature = await sendMagicTransaction(
+      routerConnection,
+      tx,
+      [provider.wallet.payer]
+    );
+
+    await sleepWithAnimation(10);
+    console.log(`Transaction Signature: ${signature}`);
+
+  });
+
+  it("Process Remove Liquidity ER", async () => {
+    const tx = await program.methods.processRemoveLiquidityEr().accountsPartial({
+      provider: provider.wallet.publicKey,
+      liquidityProvider: liquidityProviderAccount,
+      pool: poolAccount,
+      burnLpTokensRecept: burnLpTokenReceptAccount,
+      systemProgram: SystemProgram.programId
+    }).transaction();
+
+    const signature = await sendMagicTransaction(
+      routerConnection,
+      tx,
+      [provider.wallet.payer]
+    );
+
+    await sleepWithAnimation(10);
+    console.log(`Transaction Signature: ${signature}`);
+
+  });
+
+  it("Process Commit And Remove Liquidity", async () => {
+    const tx = await program.methods.processCommitAndRemoveLiquidity().accountsPartial({
       provider: provider.wallet.publicKey,
       mintA: mintA,
       mintB: mintB,
+      pool: poolAccount,
+      liquidityProvider: liquidityProviderAccount,
+      burnLpTokensRecept: burnLpTokenReceptAccount,
       transferAuthority: transferAuthorityAccount,
       lpMint: lpMint,
       tokenVaultA: tokenVaultAaccount,
       tokenVaultB: tokenVaultBaccount,
       providerTokenAAta: providerTokenAccountA,
       providerTokenBAta: providerTokenAccountB,
-      providerTokenLpAta: providerLpTokenAccount,
-      withdrawRecept: withdrawReceptAccount,
-      tokenProgram: TOKEN_PROGRAM_ID,
-      systemProgram: SystemProgram.programId
-    }).signers([provider.wallet.payer]).rpc();
-
-    console.log(`Transaction Signature: ${tx}`);
-
-    const withdrawReceptData = await program.account.withdrawRecept.fetch(withdrawReceptAccount);
-    console.log("Withdrawn amounts:");
-    console.log("  Token A:", withdrawReceptData.amountAWithdrawn.toString());
-    console.log("  Token B:", withdrawReceptData.amountBWithdrawn.toString());
-    console.log("  LP tokens burned:", withdrawReceptData.lpTokensToBurn.toString());
-  });
-
-  it("Process Delegate Remove Liquidity Receipt", async () => {
-    let validatorKey = await getClosestValidator(routerConnection);
-    let commitFrequency = 30000;
-
-    const tx = await program.methods.processDelegateRemoveLiquidityReceipt(commitFrequency, validatorKey).accountsPartial({
-      provider: provider.wallet.publicKey,
-      withdrawRecept: withdrawReceptAccount,
-    }).transaction();
-
-    let signature = await sendMagicTransaction(
-      routerConnection,
-      tx,
-      [provider.wallet.payer]
-    );
-
-    await sleepWithAnimation(10);
-    console.log(`Delegated Remove Liquidity Recipt`);
-    console.log(`Transaction Signature: ${signature}`);
-  });
-
-  it("Process Remove Liquidity ER", async () => {
-    let removeLiquidityParams = {
-      user: provider.wallet.publicKey,
-      lpTokens: new anchor.BN(5),
-      minAmountA: new anchor.BN(2),
-      minAmountB: new anchor.BN(2),
-    };
-
-    const tx = await program.methods.processRemoveLiquidityEr(removeLiquidityParams).accountsPartial({
-      provider: provider.wallet.publicKey,
-      liquidityProvider: liquidityProviderAccount,
-      pool: poolAccount,
-      systemProgram: SystemProgram.programId
-    }).transaction();
-
-    let signature = await sendMagicTransaction(
-      routerConnection,
-      tx,
-      [provider.wallet.payer]
-    );
-
-    await sleepWithAnimation(10);
-    console.log(`Removed Liquidity ER`);
-    console.log(`Transaction Signature: ${signature}`);
-  });
-
-  // it("Burn Lp tokens", async () => {
-  //   let lpTokenToBurn = new anchor.BN(50);
-  //   const tx = await program.methods.processBurnLpTokens(lpTokenToBurn).accountsPartial({
-  //     provider: provider.wallet.publicKey,
-  //     transferAuthority: transferAuthorityAccount,
-  //     lpMint: lpMint,
-  //     providerLpAta: providerLpTokenAccount,
-  //     tokenProgram: TOKEN_PROGRAM_ID,
-  //     escrow: escrowPda,
-  //     escrowAuth: escrowAuthPda,
-  //   }).signers([provider.wallet.payer]).rpc();
-
-  //   console.log(`Transaction Signature: ${tx}`);
-  // })
-
-  it("Commit and Burn LP Tokens", async () => {
-    const tx = await program.methods.processCommitAndBurnLpTokens().accountsPartial({
-      provider: provider.wallet.publicKey,
-      pool: poolAccount,
-      liquidityProvider: liquidityProviderAccount,
-      withdrawRecept: withdrawReceptAccount,
-      transferAuthority: transferAuthorityAccount,
-      lpMint: lpMint,
       providerLpAta: providerLpTokenAccount,
       tokenProgram: TOKEN_PROGRAM_ID,
+      systemProgram: SystemProgram.programId,
       magicContext: MAGIC_CONTEXT_ID,
-      magicProgram: MAGIC_PROGRAM_ID,
+      magicProgram: MAGIC_PROGRAM_ID
     }).transaction();
 
-    let signature = await sendMagicTransaction(
+    const signature = await sendMagicTransaction(
       routerConnection,
       tx,
       [provider.wallet.payer]
     );
 
-    await sleepWithAnimation(10);
-    console.log(`Committed and Burned LP Tokens!`);
+    await sleepWithAnimation(25);
+    console.log(`Committed and Removed Liquidity!`);
     console.log(`Transaction Signature: ${signature}`);
   })
   

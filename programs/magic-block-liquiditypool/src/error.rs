@@ -18,4 +18,9 @@ pub enum ErrorCode {
     InsufficientLpTokens,
     ProviderNotFound,
     InsufficientLiquidity,
+    PoolNotFound,
+    InsufficientVaultBalance,
+    InvalidPool,
+    UnauthorizedProvider,
+    InsufficientLpSupply
 }
