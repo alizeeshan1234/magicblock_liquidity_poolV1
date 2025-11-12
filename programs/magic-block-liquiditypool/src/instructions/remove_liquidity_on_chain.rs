@@ -1,10 +1,5 @@
 use anchor_lang::prelude::*;
 use anchor_spl::token::{Mint, Token, TokenAccount, Transfer, transfer};
-
-use ephemeral_rollups_sdk::anchor::delegate;
-use ephemeral_rollups_sdk::cpi::DelegateConfig;
-use anchor_lang::Discriminator;
-
 use crate::error::ErrorCode;
 
 #[derive(Accounts)]
