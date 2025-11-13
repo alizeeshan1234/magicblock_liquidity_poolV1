@@ -220,3 +220,22 @@ pub fn delegate_deposit_receipt(
 
     Ok(())
 }
+
+pub fn close_deposit_receipt(ctx: Context<CloseDepositReceiptInfo>) -> Result<()> {
+    msg!("Depost Receipt account closed successfully!");
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct CloseDepositReceiptInfo<'info> {
+    #[account(mut)]
+    pub provider: Signer<'info>,
+
+    #[account(
+        mut,
+        seeds = [b"deposit_recept", provider.key().as_ref()],
+        bump,
+        close = provider
+    )]
+    pub deposit_recept: Account<'info, DepositRecept>,
+}

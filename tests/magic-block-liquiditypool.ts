@@ -8,6 +8,7 @@ import { web3 } from "@coral-xyz/anchor";
 import { SYSTEM_PROGRAM_ID } from "@coral-xyz/anchor/dist/cjs/native/system";
 import {MAGIC_CONTEXT_ID, MAGIC_PROGRAM_ID} from "@magicblock-labs/ephemeral-rollups-sdk";
 import { Connection, clusterApiUrl } from "@solana/web3.js";
+import { GetCommitmentSignature } from "@magicblock-labs/ephemeral-rollups-sdk";
 
 const METADATA_PROGRAM_ID = new PublicKey("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
 const DELEGATION_PROGRAM_ID = new PublicKey("DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh");
@@ -479,7 +480,36 @@ describe("magic-block-liquiditypool", () => {
     await sleepWithAnimation(25);
     console.log(`Committed and Removed Liquidity!`);
     console.log(`Transaction Signature: ${signature}`);
-  })
+  });
+
+  // it("Commit and close deposit receipt", async () => {
+  //   const tx = await program.methods.commitAndCloseDepositReceipt().accountsPartial({
+  //     provider: provider.wallet.publicKey,
+  //     depositRecept: depositReceptAccount,
+  //     magicContext: MAGIC_CONTEXT_ID,
+  //     magicProgram: MAGIC_PROGRAM_ID
+  //   }).transaction();
+
+  //   let signature = await sendMagicTransaction(
+  //     routerConnection, 
+  //     tx,
+  //     [provider.wallet.payer]
+  //   );
+
+  //   await sleepWithAnimation(10);
+  //   console.log(`Transaction Signature; ${signature}`);
+
+  //   const connectionBaseLayer = new Connection(
+  //     "https://api.devnet.solana.com",
+  //     { wsEndpoint: "wss://api.devnet.solana.com" }
+  //   );
+
+  //   const commitSig = await GetCommitmentSignature(
+  //     signature,
+  //     connectionBaseLayer,
+  //   );
+  //   console.log("Devnet commit signature:", commitSig);
+  // })
   
 });
 

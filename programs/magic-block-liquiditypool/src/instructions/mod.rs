@@ -22,9 +22,6 @@ pub use add_liquidity_on_chain::*;
 pub mod mint_lp_tokens;
 pub use mint_lp_tokens::*;
 
-pub mod commit_and_undelegate_deposit_receipt;
-pub use commit_and_undelegate_deposit_receipt::*;
-
 pub mod burn_lp_tokens_onchain;
 pub use burn_lp_tokens_onchain::*;
 
