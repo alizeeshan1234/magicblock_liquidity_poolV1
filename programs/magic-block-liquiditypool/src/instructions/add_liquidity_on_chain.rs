@@ -238,4 +238,6 @@ pub struct CloseDepositReceiptInfo<'info> {
         close = provider
     )]
     pub deposit_recept: Account<'info, DepositRecept>,
+
+    pub system_program: Program<'info, System>,
 }

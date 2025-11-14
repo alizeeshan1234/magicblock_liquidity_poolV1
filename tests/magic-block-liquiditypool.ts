@@ -482,33 +482,32 @@ describe("magic-block-liquiditypool", () => {
     console.log(`Transaction Signature: ${signature}`);
   });
 
-  // it("Commit and close deposit receipt", async () => {
-  //   const tx = await program.methods.commitAndCloseDepositReceipt().accountsPartial({
+  it("Commit and close deposit receipt", async () => {
+    const tx = await program.methods.commitAndCloseDepositReceipt().accountsPartial({
+      provider: provider.wallet.publicKey,
+      depositRecept: depositReceptAccount,
+      systemProgram: SystemProgram.programId,
+      magicContext: MAGIC_CONTEXT_ID,
+      magicProgram: MAGIC_PROGRAM_ID
+    }).transaction();
+
+    let signature = await sendMagicTransaction(
+      routerConnection, 
+      tx,
+      [provider.wallet.payer]
+    );
+
+    await sleepWithAnimation(60);
+    console.log(`Transaction Signature; ${signature}`);
+  })
+
+  // it("Close deposit receipt", async () => {
+  //   const tx = await program.methods.processCloseDepositReceipt().accountsPartial({
   //     provider: provider.wallet.publicKey,
-  //     depositRecept: depositReceptAccount,
-  //     magicContext: MAGIC_CONTEXT_ID,
-  //     magicProgram: MAGIC_PROGRAM_ID
-  //   }).transaction();
+  //     depositRecept: depositReceptAccount
+  //   }).signers([provider.wallet.payer]).rpc();
 
-  //   let signature = await sendMagicTransaction(
-  //     routerConnection, 
-  //     tx,
-  //     [provider.wallet.payer]
-  //   );
-
-  //   await sleepWithAnimation(10);
-  //   console.log(`Transaction Signature; ${signature}`);
-
-  //   const connectionBaseLayer = new Connection(
-  //     "https://api.devnet.solana.com",
-  //     { wsEndpoint: "wss://api.devnet.solana.com" }
-  //   );
-
-  //   const commitSig = await GetCommitmentSignature(
-  //     signature,
-  //     connectionBaseLayer,
-  //   );
-  //   console.log("Devnet commit signature:", commitSig);
+  //   console.log(`Transction Signature: ${tx}`);
   // })
   
 });
