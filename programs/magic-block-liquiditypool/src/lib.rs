@@ -138,58 +138,58 @@ pub mod magic_block_liquiditypool {
         instructions::add_liquidity_on_chain::close_deposit_receipt(ctx)
     }
 
-    // pub fn commit_and_close_deposit_receipt(ctx: Context<CommitAndCloseDepositReceipt>) -> Result<()> {
+    pub fn commit_and_close_deposit_receipt(ctx: Context<CommitAndCloseDepositReceipt>) -> Result<()> {
     
-    //     let instruction_data = anchor_lang::InstructionData::data(
-    //         &crate::instruction::ProcessCloseDepositReceipt {}
-    //     );
+        let instruction_data = anchor_lang::InstructionData::data(
+            &crate::instruction::ProcessCloseDepositReceipt {}
+        );
 
-    //     let action_args = ActionArgs {
-    //         escrow_index: 0,
-    //         data: instruction_data.clone(),
-    //     };
+        let action_args = ActionArgs {
+            escrow_index: 0,
+            data: instruction_data.clone(),
+        };
 
-    //     let accounts = vec![
-    //         ShortAccountMeta {
-    //             pubkey: ctx.accounts.provider.key(),
-    //             is_writable: true
-    //         },
-    //         ShortAccountMeta {
-    //             pubkey: ctx.accounts.deposit_recept.key(),
-    //             is_writable: true
-    //         },
-    //         ShortAccountMeta {
-    //             pubkey: ctx.accounts.system_program.key(),
-    //             is_writable: false
-    //         }
-    //     ];
+        let accounts = vec![
+            ShortAccountMeta {
+                pubkey: ctx.accounts.provider.key(),
+                is_writable: true
+            },
+            ShortAccountMeta {
+                pubkey: ctx.accounts.deposit_recept.key(),
+                is_writable: true
+            },
+            ShortAccountMeta {
+                pubkey: ctx.accounts.system_program.key(),
+                is_writable: false
+            }
+        ];
 
-    //     let call_handler_undelegate = CallHandler {
-    //         args: action_args,
-    //         compute_units: 200_000,
-    //         escrow_authority: ctx.accounts.provider.to_account_info(),
-    //         destination_program: crate::ID,
-    //         accounts
-    //     };
+        let call_handler_undelegate = CallHandler {
+            args: action_args,
+            compute_units: 200_000,
+            escrow_authority: ctx.accounts.provider.to_account_info(),
+            destination_program: crate::ID,
+            accounts
+        };
 
-    //     let magic_builder = MagicInstructionBuilder {
-    //         payer: ctx.accounts.provider.to_account_info(),
-    //         magic_context: ctx.accounts.magic_context.to_account_info(),
-    //         magic_program: ctx.accounts.magic_program.to_account_info(),
-    //         magic_action: MagicAction::CommitAndUndelegate(
-    //             CommitAndUndelegate {
-    //                 commit_type: CommitType::Standalone(
-    //                     vec![ctx.accounts.deposit_recept.to_account_info()]
-    //                 ),
-    //                 undelegate_type: UndelegateType::WithHandler(vec![call_handler_undelegate])
-    //             }
-    //         )
-    //     };
+        let magic_builder = MagicInstructionBuilder {
+            payer: ctx.accounts.provider.to_account_info(),
+            magic_context: ctx.accounts.magic_context.to_account_info(),
+            magic_program: ctx.accounts.magic_program.to_account_info(),
+            magic_action: MagicAction::CommitAndUndelegate(
+                CommitAndUndelegate {
+                    commit_type: CommitType::Standalone(
+                        vec![ctx.accounts.deposit_recept.to_account_info()]
+                    ),
+                    undelegate_type: UndelegateType::WithHandler(vec![call_handler_undelegate])
+                }
+            )
+        };
 
-    //     magic_builder.build_and_invoke()?;
+        magic_builder.build_and_invoke()?;
 
-    //     Ok(())
-    // }
+        Ok(())
+    }
 
     pub fn process_burn_lp_tokens(ctx: Context<BurnLpTokens>, params: BurnLpTokensParams) -> Result<()> {
         instructions::burn_lp_tokens_onchain::burn_lp_tokens(ctx, params)
@@ -414,25 +414,25 @@ pub struct CommitAndRemoveLiquidity<'info> {
     pub magic_program: UncheckedAccount<'info>,
 }
 
-// #[commit]
-// #[derive(Accounts)]
-// pub struct CommitAndCloseDepositReceipt<'info> {
-//     #[account(mut)]
-//     pub provider: Signer<'info>,
+#[commit]
+#[derive(Accounts)]
+pub struct CommitAndCloseDepositReceipt<'info> {
+    #[account(mut)]
+    pub provider: Signer<'info>,
 
-//      #[account(
-//         mut,
-//         seeds = [b"deposit_recept", provider.key().as_ref()],
-//         bump,
-//     )]
-//     pub deposit_recept: Account<'info, DepositRecept>,
+     #[account(
+        mut,
+        seeds = [b"deposit_recept", provider.key().as_ref()],
+        bump,
+    )]
+    pub deposit_recept: Account<'info, DepositRecept>,
 
-//     pub system_program: Program<'info, System>,
+    pub system_program: Program<'info, System>,
 
-//     /// CHECK: Magic context account
-//     #[account(mut)]
-//     pub magic_context: UncheckedAccount<'info>,
+    /// CHECK: Magic context account
+    #[account(mut)]
+    pub magic_context: UncheckedAccount<'info>,
     
-//     /// CHECK: Magic program
-//     pub magic_program: UncheckedAccount<'info>,
-// }
+    /// CHECK: Magic program
+    pub magic_program: UncheckedAccount<'info>,
+}
