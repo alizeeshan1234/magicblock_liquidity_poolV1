@@ -1,9 +1,10 @@
 use anchor_lang::prelude::*;
 use anchor_spl::token::{Mint, Token, TokenAccount, Transfer};
 
-use ephemeral_rollups_sdk::anchor::delegate;
+use ephemeral_rollups_sdk::anchor::{commit, delegate};
 use ephemeral_rollups_sdk::cpi::DelegateConfig;
 use anchor_lang::Discriminator;
+use ephemeral_rollups_sdk::ephem::commit_and_undelegate_accounts;
 
 use crate::error::ErrorCode;
 
@@ -219,6 +220,42 @@ pub fn delegate_deposit_receipt(
     msg!("Receipt : {:?}", ctx.accounts.deposit_recept);
 
     Ok(())
+}
+
+pub fn commit_and_undelegate_deposit_receipt(ctx: Context<CommitAndUndelegateDepositReceipt>) -> Result<()> {
+
+    commit_and_undelegate_accounts(
+        &ctx.accounts.provider, 
+        vec![
+            &ctx.accounts.deposit_recept.to_account_info(),
+        ], 
+        &ctx.accounts.magic_context,
+        &ctx.accounts.magic_program
+    )?;
+
+    Ok(())
+
+}
+
+#[commit]
+#[derive(Accounts)]
+pub struct CommitAndUndelegateDepositReceipt<'info> {
+    #[account(mut)]
+    pub provider: Signer<'info>,
+
+    #[account(
+        mut,
+        seeds = [b"deposit_recept", provider.key().as_ref()],
+        bump,
+    )]
+    pub deposit_recept: Account<'info, DepositRecept>,
+
+    /// CHECK: Magic context account
+    #[account(mut)]
+    pub magic_context: UncheckedAccount<'info>,
+    
+    /// CHECK: Magic program
+    pub magic_program: UncheckedAccount<'info>,
 }
 
 pub fn close_deposit_receipt(ctx: Context<CloseDepositReceiptInfo>) -> Result<()> {

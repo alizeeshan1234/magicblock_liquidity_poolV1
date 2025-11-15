@@ -1,0 +1,43 @@
+Streaming transaction logs mentioning NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF. Confirmed commitment
+Transaction executed in slot 421668131:
+  Signature: 37BM7NrFV2A5YKgcMpEs3addCruA28i7RuDdR5ozt52wRiAEJjYJm8txj8QVR8rrBPpTQ3DkMzGYLvCA4qH4m4Jy
+  Status: Ok
+  Log Messages:
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF invoke [1]
+    Program log: Instruction: Initialize
+    Program log: Greetings from: NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF consumed 2928 of 200000 compute units
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF success
+Transaction executed in slot 421668163:
+  Signature: 2EFUdsc6ov9YD1waso5gvb8Es9avCPL5HuUARBB1s6RL9QEuC4P1RZ1NdePSiFbkLhmQTb2sAckwLpDWmEpT5SMW
+  Status: Error processing Instruction 0: custom program error: 0xbc4
+  Log Messages:
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF invoke [1]
+    Program log: Instruction: ProcessDepositAddLiquidityOnChain
+    Program log: AnchorError caused by account: token_vault_a. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF consumed 6610 of 200000 compute units
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF failed: custom program error: 0xbc4
+Transaction executed in slot 421668180:
+  Signature: 3YPHyLBLckx4uzHJGkgExNcrT5kHaPHo6piRBs9YeSfKt9t8wcWh6wS5M9CJv8NcDSqw9sEVajvKs5UydrCnkf5Y
+  Status: Error processing Instruction 0: custom program error: 0x0
+  Log Messages:
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF invoke [1]
+    Program log: Instruction: ProcessBurnLpTokens
+    Program 11111111111111111111111111111111 invoke [2]
+    Allocate: account Address { address: Dk5C9ai9nyFTHDJbioTcrEEcsmUdWmtbtj7oT1c6vp7R, base: None } already in use
+    Program 11111111111111111111111111111111 failed: custom program error: 0x0
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF consumed 6382 of 200000 compute units
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF failed: custom program error: 0x0
+Transaction executed in slot 421668231:
+  Signature: 2xZpFFaoyqtYXw8dQ26mQGh3vygjekhT3jje89itkzbFW6uB1p1vw2feQ5X5oUdgffGEgBLvX9rtv17QHXkgv1kz
+  Status: Error processing Instruction 0: custom program error: 0xbbf
+  Log Messages:
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF invoke [1]
+    Program log: Instruction: ProcessCloseDepositReceipt
+    Program log: AnchorError caused by account: deposit_recept. Error Code: AccountOwnedByWrongProgram. Error Number: 3007. Error Message: The given account is owned by a different program than expected.
+    Program log: Left:
+    Program log: DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh
+    Program log: Right:
+    Program log: NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF consumed 3385 of 200000 compute units
+    Program NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF failed: custom program error: 0xbbf
