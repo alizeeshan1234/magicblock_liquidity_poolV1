@@ -18,7 +18,7 @@ pub use state::*;
 use state::{pool::Pool, liquidity_provider::LiquidityProvider};
 
 
-declare_id!("NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF");
+declare_id!("2W5yMpNdxQcPF5Tv1APmzkByCwCgoYdDK28Ei7VCNbRQ");
 
 #[program]
 pub mod magic_block_liquiditypool {
@@ -130,9 +130,9 @@ pub mod magic_block_liquiditypool {
         Ok(())
     }
 
-    pub fn process_commit_and_undelegate_deposit_receipt(ctx: Context<CommitAndUndelegateDepositReceipt>) -> Result<()> {
-        instructions::add_liquidity_on_chain::commit_and_undelegate_deposit_receipt(ctx)
-    }
+    // pub fn process_commit_and_undelegate_deposit_receipt(ctx: Context<CommitAndUndelegateDepositReceipt>) -> Result<()> {
+    //     instructions::add_liquidity_on_chain::commit_and_undelegate_deposit_receipt(ctx)
+    // }
 
     pub fn process_close_deposit_receipt(ctx: Context<CloseDepositReceiptInfo>) -> Result<()> {
         instructions::add_liquidity_on_chain::close_deposit_receipt(ctx)

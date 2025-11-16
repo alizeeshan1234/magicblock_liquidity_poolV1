@@ -504,32 +504,32 @@ describe("magic-block-liquiditypool", () => {
     console.log(`Base layer transaction: ${baseTx}`);
   })
 
-  it("Commit and Undelegate deposit receipt", async () => {
-    const tx = await program.methods.processCommitAndUndelegateDepositReceipt().accountsPartial({
-      provider: provider.wallet.publicKey,
-      depositRecept: depositReceptAccount,
-      magicContext: MAGIC_CONTEXT_ID,
-      magicProgram: MAGIC_PROGRAM_ID
-    }).transaction();
+  // it("Commit and Undelegate deposit receipt", async () => {
+  //   const tx = await program.methods.processCommitAndUndelegateDepositReceipt().accountsPartial({
+  //     provider: provider.wallet.publicKey,
+  //     depositRecept: depositReceptAccount,
+  //     magicContext: MAGIC_CONTEXT_ID,
+  //     magicProgram: MAGIC_PROGRAM_ID
+  //   }).transaction();
 
-    const signature = await sendMagicTransaction(
-      routerConnection,
-      tx,
-      [provider.wallet.payer]
-    );
+  //   const signature = await sendMagicTransaction(
+  //     routerConnection,
+  //     tx,
+  //     [provider.wallet.payer]
+  //   );
 
-    console.log(`Transaction Signature: ${signature}`);
-    await sleepWithAnimation(90); 
-  })
+  //   console.log(`Transaction Signature: ${signature}`);
+  //   await sleepWithAnimation(90); 
+  // })
 
-  it("Close deposit receipt", async () => {
-    const tx = await program.methods.processCloseDepositReceipt().accountsPartial({
-      provider: provider.wallet.publicKey,
-      depositRecept: depositReceptAccount
-    }).signers([provider.wallet.payer]).rpc();
+  // it("Close deposit receipt", async () => {
+  //   const tx = await program.methods.processCloseDepositReceipt().accountsPartial({
+  //     provider: provider.wallet.publicKey,
+  //     depositRecept: depositReceptAccount
+  //   }).signers([provider.wallet.payer]).rpc();
 
-    console.log(`Transction Signature: ${tx}`);
-  })
+  //   console.log(`Transction Signature: ${tx}`);
+  // })
   
 });
 

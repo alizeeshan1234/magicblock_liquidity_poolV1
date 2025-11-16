@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-magic_block_liquiditypool = "NNsVPFrHdr2Ltw2f7f23kKw8Egs4htTxNGxWQpRVysF"
+magic_block_liquiditypool = "2W5yMpNdxQcPF5Tv1APmzkByCwCgoYdDK28Ei7VCNbRQ"
 
 [registry]
 url = "https://api.apr.dev"
