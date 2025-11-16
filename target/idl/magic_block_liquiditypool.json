@@ -1,5 +1,5 @@
 {
-  "address": "7d49kDahxBHdrYCsz9wYGQ1yezi8C8DYZPhnh1vCvqEy",
+  "address": "4bxgsKaXgsM47YuVY6j2RsuQAKbdMTgfLacsw9o8ZBFV",
   "metadata": {
     "name": "magic_block_liquiditypool",
     "version": "0.1.0",
@@ -7,6 +7,69 @@
     "description": "Created with Anchor"
   },
   "instructions": [
+    {
+      "name": "commit_and_close_deposit_receipt",
+      "discriminator": [
+        211,
+        103,
+        131,
+        146,
+        149,
+        95,
+        198,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "provider",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "deposit_recept",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  95,
+                  114,
+                  101,
+                  99,
+                  101,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "provider"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true
+        },
+        {
+          "name": "magic_program"
+        }
+      ],
+      "args": []
+    },
     {
       "name": "initialize",
       "discriminator": [
@@ -742,65 +805,6 @@
       "args": []
     },
     {
-      "name": "process_commit_and_undelegate_deposit_receipt",
-      "discriminator": [
-        95,
-        53,
-        186,
-        63,
-        153,
-        138,
-        184,
-        105
-      ],
-      "accounts": [
-        {
-          "name": "provider",
-          "writable": true,
-          "signer": true
-        },
-        {
-          "name": "deposit_recept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  100,
-                  101,
-                  112,
-                  111,
-                  115,
-                  105,
-                  116,
-                  95,
-                  114,
-                  101,
-                  99,
-                  101,
-                  112,
-                  116
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "provider"
-              }
-            ]
-          }
-        },
-        {
-          "name": "magic_context",
-          "writable": true
-        },
-        {
-          "name": "magic_program"
-        }
-      ],
-      "args": []
-    },
-    {
       "name": "process_delegate_add_liquidity_receipt",
       "discriminator": [
         197,
@@ -842,38 +846,38 @@
             "program": {
               "kind": "const",
               "value": [
-                98,
-                98,
-                151,
-                225,
-                63,
-                140,
-                152,
-                193,
-                208,
-                41,
-                168,
-                117,
-                215,
-                173,
-                24,
-                16,
-                229,
-                51,
-                67,
-                195,
-                173,
-                122,
+                53,
+                135,
+                198,
+                49,
+                251,
+                128,
+                116,
+                72,
                 227,
-                35,
-                54,
-                94,
+                218,
+                84,
                 47,
-                145,
-                25,
-                57,
-                151,
-                2
+                233,
+                1,
+                86,
+                130,
+                173,
+                82,
+                65,
+                247,
+                83,
+                250,
+                190,
+                202,
+                12,
+                92,
+                255,
+                129,
+                166,
+                201,
+                206,
+                224
               ]
             }
           }
@@ -982,7 +986,7 @@
         },
         {
           "name": "owner_program",
-          "address": "7d49kDahxBHdrYCsz9wYGQ1yezi8C8DYZPhnh1vCvqEy"
+          "address": "4bxgsKaXgsM47YuVY6j2RsuQAKbdMTgfLacsw9o8ZBFV"
         },
         {
           "name": "delegation_program",
@@ -1046,38 +1050,38 @@
             "program": {
               "kind": "const",
               "value": [
-                98,
-                98,
-                151,
-                225,
-                63,
-                140,
-                152,
-                193,
-                208,
-                41,
-                168,
-                117,
-                215,
-                173,
-                24,
-                16,
-                229,
-                51,
-                67,
-                195,
-                173,
-                122,
+                53,
+                135,
+                198,
+                49,
+                251,
+                128,
+                116,
+                72,
                 227,
-                35,
-                54,
-                94,
+                218,
+                84,
                 47,
-                145,
-                25,
-                57,
-                151,
-                2
+                233,
+                1,
+                86,
+                130,
+                173,
+                82,
+                65,
+                247,
+                83,
+                250,
+                190,
+                202,
+                12,
+                92,
+                255,
+                129,
+                166,
+                201,
+                206,
+                224
               ]
             }
           }
@@ -1193,7 +1197,7 @@
         },
         {
           "name": "owner_program",
-          "address": "7d49kDahxBHdrYCsz9wYGQ1yezi8C8DYZPhnh1vCvqEy"
+          "address": "4bxgsKaXgsM47YuVY6j2RsuQAKbdMTgfLacsw9o8ZBFV"
         },
         {
           "name": "delegation_program",
@@ -1257,38 +1261,38 @@
             "program": {
               "kind": "const",
               "value": [
-                98,
-                98,
-                151,
-                225,
-                63,
-                140,
-                152,
-                193,
-                208,
-                41,
-                168,
-                117,
-                215,
-                173,
-                24,
-                16,
-                229,
-                51,
-                67,
-                195,
-                173,
-                122,
+                53,
+                135,
+                198,
+                49,
+                251,
+                128,
+                116,
+                72,
                 227,
-                35,
-                54,
-                94,
+                218,
+                84,
                 47,
-                145,
-                25,
-                57,
-                151,
-                2
+                233,
+                1,
+                86,
+                130,
+                173,
+                82,
+                65,
+                247,
+                83,
+                250,
+                190,
+                202,
+                12,
+                92,
+                255,
+                129,
+                166,
+                201,
+                206,
+                224
               ]
             }
           }
@@ -1414,7 +1418,7 @@
         },
         {
           "name": "owner_program",
-          "address": "7d49kDahxBHdrYCsz9wYGQ1yezi8C8DYZPhnh1vCvqEy"
+          "address": "4bxgsKaXgsM47YuVY6j2RsuQAKbdMTgfLacsw9o8ZBFV"
         },
         {
           "name": "delegation_program",
@@ -1478,38 +1482,38 @@
             "program": {
               "kind": "const",
               "value": [
-                98,
-                98,
-                151,
-                225,
-                63,
-                140,
-                152,
-                193,
-                208,
-                41,
-                168,
-                117,
-                215,
-                173,
-                24,
-                16,
-                229,
-                51,
-                67,
-                195,
-                173,
-                122,
+                53,
+                135,
+                198,
+                49,
+                251,
+                128,
+                116,
+                72,
                 227,
-                35,
-                54,
-                94,
+                218,
+                84,
                 47,
-                145,
-                25,
-                57,
-                151,
-                2
+                233,
+                1,
+                86,
+                130,
+                173,
+                82,
+                65,
+                247,
+                83,
+                250,
+                190,
+                202,
+                12,
+                92,
+                255,
+                129,
+                166,
+                201,
+                206,
+                224
               ]
             }
           }
@@ -1609,7 +1613,7 @@
         },
         {
           "name": "owner_program",
-          "address": "7d49kDahxBHdrYCsz9wYGQ1yezi8C8DYZPhnh1vCvqEy"
+          "address": "4bxgsKaXgsM47YuVY6j2RsuQAKbdMTgfLacsw9o8ZBFV"
         },
         {
           "name": "delegation_program",
