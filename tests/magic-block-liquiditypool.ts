@@ -1,17 +1,13 @@
 import * as anchor from "@coral-xyz/anchor";
 import { Program } from "@coral-xyz/anchor";
 import { MagicBlockLiquiditypool } from "../target/types/magic_block_liquiditypool";
-import { Keypair, PublicKey, SystemProgram } from "@solana/web3.js";
-import { Account, createMint, getOrCreateAssociatedTokenAccount, mintTo, TOKEN_PROGRAM_ID, approve } from "@solana/spl-token";
+import { PublicKey, SystemProgram } from "@solana/web3.js";
+import { createMint, getOrCreateAssociatedTokenAccount, mintTo, TOKEN_PROGRAM_ID } from "@solana/spl-token";
 import { sendMagicTransaction, getClosestValidator } from "magic-router-sdk";
 import { web3 } from "@coral-xyz/anchor";
-import { SYSTEM_PROGRAM_ID } from "@coral-xyz/anchor/dist/cjs/native/system";
-import {MAGIC_CONTEXT_ID, MAGIC_PROGRAM_ID} from "@magicblock-labs/ephemeral-rollups-sdk";
-import { Connection, clusterApiUrl } from "@solana/web3.js";
-import { GetCommitmentSignature } from "@magicblock-labs/ephemeral-rollups-sdk";
+import { MAGIC_CONTEXT_ID, MAGIC_PROGRAM_ID } from "@magicblock-labs/ephemeral-rollups-sdk";
 
 const METADATA_PROGRAM_ID = new PublicKey("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
-const DELEGATION_PROGRAM_ID = new PublicKey("DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh");
 
 describe("magic-block-liquiditypool", () => {
   let provider = anchor.AnchorProvider.env();
@@ -60,7 +56,7 @@ describe("magic-block-liquiditypool", () => {
 
   const [escrowPda] = PublicKey.findProgramAddressSync(
     [Buffer.from("escrow"), provider.wallet.publicKey.toBuffer()],
-    MAGIC_PROGRAM_ID  // Use Magic Program ID, not your program ID
+    MAGIC_PROGRAM_ID  
   );
 
   const [escrowAuthPda] = PublicKey.findProgramAddressSync(

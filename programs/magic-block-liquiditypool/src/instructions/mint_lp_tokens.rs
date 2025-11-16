@@ -3,9 +3,7 @@ use anchor_spl::token::{Mint, Token, TokenAccount};
 
 #[derive(Accounts)]
 pub struct MintLpTokens<'info> {
-    #[account(
-        // mut
-    )]
+    #[account()]
     pub provider: AccountInfo<'info>,
 
     /// CHECK: Transfer authority PDA
