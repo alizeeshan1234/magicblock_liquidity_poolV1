@@ -277,4 +277,9 @@ pub struct CloseDepositReceiptInfo<'info> {
     pub deposit_recept: Account<'info, DepositRecept>,
 
     pub system_program: Program<'info, System>,
+
+    /// CHECK: the correct pda - this will be moved to the end in the future, meaning you can omit this unless needed
+    pub escrow: UncheckedAccount<'info>,
+    /// CHECK: the correct pda - this will be moved to the end in the future, meaning you can omit this unless needed
+    pub escrow_auth: UncheckedAccount<'info>,
 }

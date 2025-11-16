@@ -118,3 +118,29 @@ pub fn delegate_burn_lp_token_recept(ctx: Context<DelegateBurnRecept>, commit_fr
 
     Ok(())
 }
+
+pub fn close_burn_receipt(ctx: Context<CloseBurnLpTokensReceipt>) -> Result<()> {
+    msg!("Burn Lp tokens receipt account closed successfully!");
+    Ok(())
+}
+
+
+#[derive(Accounts)]
+pub struct CloseBurnLpTokensReceipt<'info> {
+    pub provider: Signer<'info>,
+
+    #[account(
+        mut,
+        seeds = [b"burn_lp_tokens_recept", provider.key().as_ref()],
+        bump,
+        close = provider
+    )]
+    pub burn_lp_token_recept: Account<'info, BurnLpTokensRecept>,
+
+    pub system_program: Program<'info, System>,
+
+    /// CHECK: the correct pda - this will be moved to the end in the future, meaning you can omit this unless needed
+    pub escrow: UncheckedAccount<'info>,
+    /// CHECK: the correct pda - this will be moved to the end in the future, meaning you can omit this unless needed
+    pub escrow_auth: UncheckedAccount<'info>,
+}

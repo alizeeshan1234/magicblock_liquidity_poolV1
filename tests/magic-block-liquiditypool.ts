@@ -499,6 +499,25 @@ describe("magic-block-liquiditypool", () => {
 
     await sleepWithAnimation(60);
     console.log(`Transaction Signature; ${signature}`);
+  });
+
+  it("Commit and close burn receipt", async () => {
+    const tx = await program.methods.processCommitAndCloseBurnReceipt().accountsPartial({
+      provider: provider.wallet.publicKey,
+      burnLpTokenRecept: burnLpTokenReceptAccount,
+      systemProgram: SystemProgram.programId,
+      magicContext: MAGIC_CONTEXT_ID,
+      magicProgram: MAGIC_PROGRAM_ID
+    }).transaction();
+
+    let signature = await sendMagicTransaction(
+      routerConnection,
+      tx,
+      [provider.wallet.payer]
+    );
+
+    await sleepWithAnimation(60);
+    console.log(`Transaction Signature: ${signature}`);
   })
 
   // it("Commit and Undelegate deposit receipt", async () => {
