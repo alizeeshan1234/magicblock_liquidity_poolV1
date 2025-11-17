@@ -370,6 +370,7 @@ describe("magic-block-liquiditypool", () => {
       transferAuthority: transferAuthorityAccount,
       lpMint: lpMint,
       providerLpAta: providerLpTokenAccount,
+      systemProgram: SystemProgram.programId,
       tokenProgram: TOKEN_PROGRAM_ID,
       magicContext: MAGIC_CONTEXT_ID,
       magicProgram: MAGIC_PROGRAM_ID,
@@ -478,24 +479,24 @@ describe("magic-block-liquiditypool", () => {
     console.log(`Transaction Signature: ${signature}`);
   });
 
-  it("Commit and close deposit receipt", async () => {
-    const tx = await program.methods.commitAndCloseDepositReceipt().accountsPartial({
-      provider: provider.wallet.publicKey,
-      depositRecept: depositReceptAccount,
-      systemProgram: SystemProgram.programId,
-      magicContext: MAGIC_CONTEXT_ID,
-      magicProgram: MAGIC_PROGRAM_ID
-    }).transaction();
+  // it("Commit and close deposit receipt", async () => {
+  //   const tx = await program.methods.commitAndCloseDepositReceipt().accountsPartial({
+  //     provider: provider.wallet.publicKey,
+  //     depositRecept: depositReceptAccount,
+  //     systemProgram: SystemProgram.programId,
+  //     magicContext: MAGIC_CONTEXT_ID,
+  //     magicProgram: MAGIC_PROGRAM_ID
+  //   }).transaction();
 
-    let signature = await sendMagicTransaction(
-      routerConnection, 
-      tx,
-      [provider.wallet.payer]
-    );
+  //   let signature = await sendMagicTransaction(
+  //     routerConnection, 
+  //     tx,
+  //     [provider.wallet.payer]
+  //   );
 
-    await sleepWithAnimation(60);
-    console.log(`Transaction Signature; ${signature}`);
-  });
+  //   await sleepWithAnimation(60);
+  //   console.log(`Transaction Signature; ${signature}`);
+  // });
 
   it("Commit and close burn receipt", async () => {
     const tx = await program.methods.processCommitAndCloseBurnReceipt().accountsPartial({

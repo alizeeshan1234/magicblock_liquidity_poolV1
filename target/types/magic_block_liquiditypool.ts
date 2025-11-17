@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/magic_block_liquiditypool.json`.
  */
 export type MagicBlockLiquiditypool = {
-  "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta",
+  "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK",
   "metadata": {
     "name": "magicBlockLiquiditypool",
     "version": "0.1.0",
@@ -13,69 +13,6 @@ export type MagicBlockLiquiditypool = {
     "description": "Created with Anchor"
   },
   "instructions": [
-    {
-      "name": "commitAndCloseDepositReceipt",
-      "discriminator": [
-        211,
-        103,
-        131,
-        146,
-        149,
-        95,
-        198,
-        194
-      ],
-      "accounts": [
-        {
-          "name": "provider",
-          "writable": true,
-          "signer": true
-        },
-        {
-          "name": "depositRecept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  100,
-                  101,
-                  112,
-                  111,
-                  115,
-                  105,
-                  116,
-                  95,
-                  114,
-                  101,
-                  99,
-                  101,
-                  112,
-                  116
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "provider"
-              }
-            ]
-          }
-        },
-        {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        },
-        {
-          "name": "magicContext",
-          "writable": true
-        },
-        {
-          "name": "magicProgram"
-        }
-      ],
-      "args": []
-    },
     {
       "name": "initialize",
       "discriminator": [
@@ -743,6 +680,10 @@ export type MagicBlockLiquiditypool = {
           "name": "providerLpAta"
         },
         {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
           "name": "tokenProgram",
           "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
         },
@@ -996,38 +937,38 @@ export type MagicBlockLiquiditypool = {
             "program": {
               "kind": "const",
               "value": [
-                109,
-                251,
-                72,
-                168,
-                212,
-                255,
-                30,
+                53,
+                54,
+                189,
+                56,
+                92,
+                102,
+                36,
+                104,
+                130,
+                120,
+                183,
+                82,
+                79,
+                22,
+                252,
+                38,
+                188,
+                160,
                 88,
-                172,
-                198,
-                172,
-                241,
-                34,
-                41,
-                210,
-                131,
-                14,
-                69,
-                60,
-                225,
-                68,
-                93,
-                123,
-                206,
-                87,
-                124,
-                61,
-                83,
-                180,
-                52,
-                29,
-                47
+                153,
+                160,
+                110,
+                105,
+                166,
+                175,
+                49,
+                119,
+                138,
+                27,
+                234,
+                13,
+                226
               ]
             }
           }
@@ -1136,7 +1077,7 @@ export type MagicBlockLiquiditypool = {
         },
         {
           "name": "ownerProgram",
-          "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta"
+          "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK"
         },
         {
           "name": "delegationProgram",
@@ -1200,38 +1141,38 @@ export type MagicBlockLiquiditypool = {
             "program": {
               "kind": "const",
               "value": [
-                109,
-                251,
-                72,
-                168,
-                212,
-                255,
-                30,
+                53,
+                54,
+                189,
+                56,
+                92,
+                102,
+                36,
+                104,
+                130,
+                120,
+                183,
+                82,
+                79,
+                22,
+                252,
+                38,
+                188,
+                160,
                 88,
-                172,
-                198,
-                172,
-                241,
-                34,
-                41,
-                210,
-                131,
-                14,
-                69,
-                60,
-                225,
-                68,
-                93,
-                123,
-                206,
-                87,
-                124,
-                61,
-                83,
-                180,
-                52,
-                29,
-                47
+                153,
+                160,
+                110,
+                105,
+                166,
+                175,
+                49,
+                119,
+                138,
+                27,
+                234,
+                13,
+                226
               ]
             }
           }
@@ -1347,7 +1288,7 @@ export type MagicBlockLiquiditypool = {
         },
         {
           "name": "ownerProgram",
-          "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta"
+          "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK"
         },
         {
           "name": "delegationProgram",
@@ -1411,38 +1352,38 @@ export type MagicBlockLiquiditypool = {
             "program": {
               "kind": "const",
               "value": [
-                109,
-                251,
-                72,
-                168,
-                212,
-                255,
-                30,
+                53,
+                54,
+                189,
+                56,
+                92,
+                102,
+                36,
+                104,
+                130,
+                120,
+                183,
+                82,
+                79,
+                22,
+                252,
+                38,
+                188,
+                160,
                 88,
-                172,
-                198,
-                172,
-                241,
-                34,
-                41,
-                210,
-                131,
-                14,
-                69,
-                60,
-                225,
-                68,
-                93,
-                123,
-                206,
-                87,
-                124,
-                61,
-                83,
-                180,
-                52,
-                29,
-                47
+                153,
+                160,
+                110,
+                105,
+                166,
+                175,
+                49,
+                119,
+                138,
+                27,
+                234,
+                13,
+                226
               ]
             }
           }
@@ -1568,7 +1509,7 @@ export type MagicBlockLiquiditypool = {
         },
         {
           "name": "ownerProgram",
-          "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta"
+          "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK"
         },
         {
           "name": "delegationProgram",
@@ -1632,38 +1573,38 @@ export type MagicBlockLiquiditypool = {
             "program": {
               "kind": "const",
               "value": [
-                109,
-                251,
-                72,
-                168,
-                212,
-                255,
-                30,
+                53,
+                54,
+                189,
+                56,
+                92,
+                102,
+                36,
+                104,
+                130,
+                120,
+                183,
+                82,
+                79,
+                22,
+                252,
+                38,
+                188,
+                160,
                 88,
-                172,
-                198,
-                172,
-                241,
-                34,
-                41,
-                210,
-                131,
-                14,
-                69,
-                60,
-                225,
-                68,
-                93,
-                123,
-                206,
-                87,
-                124,
-                61,
-                83,
-                180,
-                52,
-                29,
-                47
+                153,
+                160,
+                110,
+                105,
+                166,
+                175,
+                49,
+                119,
+                138,
+                27,
+                234,
+                13,
+                226
               ]
             }
           }
@@ -1763,7 +1704,7 @@ export type MagicBlockLiquiditypool = {
         },
         {
           "name": "ownerProgram",
-          "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta"
+          "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK"
         },
         {
           "name": "delegationProgram",

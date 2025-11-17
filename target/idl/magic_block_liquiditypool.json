@@ -1,5 +1,5 @@
 {
-  "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta",
+  "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK",
   "metadata": {
     "name": "magic_block_liquiditypool",
     "version": "0.1.0",
@@ -7,69 +7,6 @@
     "description": "Created with Anchor"
   },
   "instructions": [
-    {
-      "name": "commit_and_close_deposit_receipt",
-      "discriminator": [
-        211,
-        103,
-        131,
-        146,
-        149,
-        95,
-        198,
-        194
-      ],
-      "accounts": [
-        {
-          "name": "provider",
-          "writable": true,
-          "signer": true
-        },
-        {
-          "name": "deposit_recept",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  100,
-                  101,
-                  112,
-                  111,
-                  115,
-                  105,
-                  116,
-                  95,
-                  114,
-                  101,
-                  99,
-                  101,
-                  112,
-                  116
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "provider"
-              }
-            ]
-          }
-        },
-        {
-          "name": "system_program",
-          "address": "11111111111111111111111111111111"
-        },
-        {
-          "name": "magic_context",
-          "writable": true
-        },
-        {
-          "name": "magic_program"
-        }
-      ],
-      "args": []
-    },
     {
       "name": "initialize",
       "discriminator": [
@@ -737,6 +674,10 @@
           "name": "provider_lp_ata"
         },
         {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
           "name": "token_program",
           "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
         },
@@ -990,38 +931,38 @@
             "program": {
               "kind": "const",
               "value": [
-                109,
-                251,
-                72,
-                168,
-                212,
-                255,
-                30,
+                53,
+                54,
+                189,
+                56,
+                92,
+                102,
+                36,
+                104,
+                130,
+                120,
+                183,
+                82,
+                79,
+                22,
+                252,
+                38,
+                188,
+                160,
                 88,
-                172,
-                198,
-                172,
-                241,
-                34,
-                41,
-                210,
-                131,
-                14,
-                69,
-                60,
-                225,
-                68,
-                93,
-                123,
-                206,
-                87,
-                124,
-                61,
-                83,
-                180,
-                52,
-                29,
-                47
+                153,
+                160,
+                110,
+                105,
+                166,
+                175,
+                49,
+                119,
+                138,
+                27,
+                234,
+                13,
+                226
               ]
             }
           }
@@ -1130,7 +1071,7 @@
         },
         {
           "name": "owner_program",
-          "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta"
+          "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK"
         },
         {
           "name": "delegation_program",
@@ -1194,38 +1135,38 @@
             "program": {
               "kind": "const",
               "value": [
-                109,
-                251,
-                72,
-                168,
-                212,
-                255,
-                30,
+                53,
+                54,
+                189,
+                56,
+                92,
+                102,
+                36,
+                104,
+                130,
+                120,
+                183,
+                82,
+                79,
+                22,
+                252,
+                38,
+                188,
+                160,
                 88,
-                172,
-                198,
-                172,
-                241,
-                34,
-                41,
-                210,
-                131,
-                14,
-                69,
-                60,
-                225,
-                68,
-                93,
-                123,
-                206,
-                87,
-                124,
-                61,
-                83,
-                180,
-                52,
-                29,
-                47
+                153,
+                160,
+                110,
+                105,
+                166,
+                175,
+                49,
+                119,
+                138,
+                27,
+                234,
+                13,
+                226
               ]
             }
           }
@@ -1341,7 +1282,7 @@
         },
         {
           "name": "owner_program",
-          "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta"
+          "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK"
         },
         {
           "name": "delegation_program",
@@ -1405,38 +1346,38 @@
             "program": {
               "kind": "const",
               "value": [
-                109,
-                251,
-                72,
-                168,
-                212,
-                255,
-                30,
+                53,
+                54,
+                189,
+                56,
+                92,
+                102,
+                36,
+                104,
+                130,
+                120,
+                183,
+                82,
+                79,
+                22,
+                252,
+                38,
+                188,
+                160,
                 88,
-                172,
-                198,
-                172,
-                241,
-                34,
-                41,
-                210,
-                131,
-                14,
-                69,
-                60,
-                225,
-                68,
-                93,
-                123,
-                206,
-                87,
-                124,
-                61,
-                83,
-                180,
-                52,
-                29,
-                47
+                153,
+                160,
+                110,
+                105,
+                166,
+                175,
+                49,
+                119,
+                138,
+                27,
+                234,
+                13,
+                226
               ]
             }
           }
@@ -1562,7 +1503,7 @@
         },
         {
           "name": "owner_program",
-          "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta"
+          "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK"
         },
         {
           "name": "delegation_program",
@@ -1626,38 +1567,38 @@
             "program": {
               "kind": "const",
               "value": [
-                109,
-                251,
-                72,
-                168,
-                212,
-                255,
-                30,
+                53,
+                54,
+                189,
+                56,
+                92,
+                102,
+                36,
+                104,
+                130,
+                120,
+                183,
+                82,
+                79,
+                22,
+                252,
+                38,
+                188,
+                160,
                 88,
-                172,
-                198,
-                172,
-                241,
-                34,
-                41,
-                210,
-                131,
-                14,
-                69,
-                60,
-                225,
-                68,
-                93,
-                123,
-                206,
-                87,
-                124,
-                61,
-                83,
-                180,
-                52,
-                29,
-                47
+                153,
+                160,
+                110,
+                105,
+                166,
+                175,
+                49,
+                119,
+                138,
+                27,
+                234,
+                13,
+                226
               ]
             }
           }
@@ -1757,7 +1698,7 @@
         },
         {
           "name": "owner_program",
-          "address": "8QKgCD6TwDRR45GWB27aZmprMpR7QPbjMksrb48d3Mta"
+          "address": "4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK"
         },
         {
           "name": "delegation_program",
