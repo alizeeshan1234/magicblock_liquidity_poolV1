@@ -1,5 +1,0 @@
-/Users/mohammedzeeshan/Desktop/magicblock_liquiditypool/magicblock_liquidity_pool/target/release/deps/libanchor_derive_accounts-57d6114ebd1447f7.dylib: /Users/mohammedzeeshan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anchor-derive-accounts-0.32.1/src/lib.rs
-
-/Users/mohammedzeeshan/Desktop/magicblock_liquiditypool/magicblock_liquidity_pool/target/release/deps/anchor_derive_accounts-57d6114ebd1447f7.d: /Users/mohammedzeeshan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anchor-derive-accounts-0.32.1/src/lib.rs
-
-/Users/mohammedzeeshan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anchor-derive-accounts-0.32.1/src/lib.rs:

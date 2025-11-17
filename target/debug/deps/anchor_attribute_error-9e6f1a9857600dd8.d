@@ -1,5 +1,0 @@
-/Users/mohammedzeeshan/Desktop/magicblock_liquiditypool/magicblock_liquidity_pool/target/debug/deps/anchor_attribute_error-9e6f1a9857600dd8.d: /Users/mohammedzeeshan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-attribute-error-0.31.1/src/lib.rs
-
-/Users/mohammedzeeshan/Desktop/magicblock_liquiditypool/magicblock_liquidity_pool/target/debug/deps/libanchor_attribute_error-9e6f1a9857600dd8.dylib: /Users/mohammedzeeshan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-attribute-error-0.31.1/src/lib.rs
-
-/Users/mohammedzeeshan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-attribute-error-0.31.1/src/lib.rs:

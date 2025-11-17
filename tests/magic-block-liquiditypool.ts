@@ -2,10 +2,10 @@ import * as anchor from "@coral-xyz/anchor";
 import { Program } from "@coral-xyz/anchor";
 import { MagicBlockLiquiditypool } from "../target/types/magic_block_liquiditypool";
 import { PublicKey, SystemProgram } from "@solana/web3.js";
-import { createMint, getOrCreateAssociatedTokenAccount, mintTo, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { createMint, getOrCreateAssociatedTokenAccount, mintTo, TOKEN_PROGRAM_ID, approve } from "@solana/spl-token";
 import { sendMagicTransaction, getClosestValidator } from "magic-router-sdk";
 import { web3 } from "@coral-xyz/anchor";
-import { MAGIC_CONTEXT_ID, MAGIC_PROGRAM_ID } from "@magicblock-labs/ephemeral-rollups-sdk";
+import {MAGIC_CONTEXT_ID, MAGIC_PROGRAM_ID} from "@magicblock-labs/ephemeral-rollups-sdk";
 
 const METADATA_PROGRAM_ID = new PublicKey("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
 
@@ -56,7 +56,7 @@ describe("magic-block-liquiditypool", () => {
 
   const [escrowPda] = PublicKey.findProgramAddressSync(
     [Buffer.from("escrow"), provider.wallet.publicKey.toBuffer()],
-    MAGIC_PROGRAM_ID  
+    MAGIC_PROGRAM_ID  // Use Magic Program ID, not your program ID
   );
 
   const [escrowAuthPda] = PublicKey.findProgramAddressSync(
@@ -370,7 +370,6 @@ describe("magic-block-liquiditypool", () => {
       transferAuthority: transferAuthorityAccount,
       lpMint: lpMint,
       providerLpAta: providerLpTokenAccount,
-      systemProgram: SystemProgram.programId,
       tokenProgram: TOKEN_PROGRAM_ID,
       magicContext: MAGIC_CONTEXT_ID,
       magicProgram: MAGIC_PROGRAM_ID,
@@ -479,24 +478,24 @@ describe("magic-block-liquiditypool", () => {
     console.log(`Transaction Signature: ${signature}`);
   });
 
-  // it("Commit and close deposit receipt", async () => {
-  //   const tx = await program.methods.commitAndCloseDepositReceipt().accountsPartial({
-  //     provider: provider.wallet.publicKey,
-  //     depositRecept: depositReceptAccount,
-  //     systemProgram: SystemProgram.programId,
-  //     magicContext: MAGIC_CONTEXT_ID,
-  //     magicProgram: MAGIC_PROGRAM_ID
-  //   }).transaction();
+  it("Commit and close deposit receipt", async () => {
+    const tx = await program.methods.commitAndCloseDepositReceipt().accountsPartial({
+      provider: provider.wallet.publicKey,
+      depositRecept: depositReceptAccount,
+      systemProgram: SystemProgram.programId,
+      magicContext: MAGIC_CONTEXT_ID,
+      magicProgram: MAGIC_PROGRAM_ID
+    }).transaction();
 
-  //   let signature = await sendMagicTransaction(
-  //     routerConnection, 
-  //     tx,
-  //     [provider.wallet.payer]
-  //   );
+    let signature = await sendMagicTransaction(
+      routerConnection, 
+      tx,
+      [provider.wallet.payer]
+    );
 
-  //   await sleepWithAnimation(60);
-  //   console.log(`Transaction Signature; ${signature}`);
-  // });
+    await sleepWithAnimation(60);
+    console.log(`Transaction Signature; ${signature}`);
+  });
 
   it("Commit and close burn receipt", async () => {
     const tx = await program.methods.processCommitAndCloseBurnReceipt().accountsPartial({
