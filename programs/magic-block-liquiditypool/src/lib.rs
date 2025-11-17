@@ -18,7 +18,7 @@ pub use state::*;
 use state::{pool::Pool, liquidity_provider::LiquidityProvider};
 
 
-declare_id!("4aj28nVAQuoQfNbwkNjrybf3dU8sXZ3H16qsbMFZ5jMK");
+declare_id!("2G7uDdw5bFyEa92HHLewmSNSx16P9oXganH4KGUBgUFh");
 
 #[ephemeral]
 #[program]
@@ -73,7 +73,7 @@ pub mod magic_block_liquiditypool {
 
         let deposit_recept = &ctx.accounts.deposit_recept;
 
-        let instruction_data = anchor_lang::InstructionData::data(
+        let mint_instruction_data = anchor_lang::InstructionData::data(
             &crate::instruction::ProcessMintLpTokens {
                 mint_amount: deposit_recept.lp_tokens_minted,
             }
@@ -81,7 +81,7 @@ pub mod magic_block_liquiditypool {
 
         let action_args = ActionArgs {
             escrow_index: 0,
-            data: instruction_data,
+            data: mint_instruction_data,
         };
 
         let accounts = vec![
@@ -107,7 +107,7 @@ pub mod magic_block_liquiditypool {
             },
         ];
 
-        let call_handler = CallHandler {
+        let mint_handler = CallHandler {
             args: action_args,
             compute_units: 200_000,
             escrow_authority: ctx.accounts.provider.to_account_info(),
@@ -147,23 +147,7 @@ pub mod magic_block_liquiditypool {
             accounts: close_handler_accounts
         };
 
-        let magic_builder = MagicInstructionBuilder {
-            payer: ctx.accounts.provider.to_account_info(),
-            magic_context: ctx.accounts.magic_context.to_account_info(),
-            magic_program: ctx.accounts.magic_program.to_account_info(),
-            magic_action: MagicAction::Commit(CommitType::WithHandler {
-                commited_accounts: vec![
-                    ctx.accounts.pool.to_account_info(),
-                    ctx.accounts.liquidity_provider.to_account_info(),
-                    ctx.accounts.deposit_recept.to_account_info(),
-                ],
-                call_handlers: vec![call_handler]
-            })
-        };
-
-        magic_builder.build_and_invoke()?;
-
-        let undelegate_and_close_builder = MagicInstructionBuilder {
+        MagicInstructionBuilder {
             payer: ctx.accounts.provider.to_account_info(),
             magic_context: ctx.accounts.magic_context.to_account_info(),
             magic_program: ctx.accounts.magic_program.to_account_info(),
@@ -171,14 +155,12 @@ pub mod magic_block_liquiditypool {
                 CommitAndUndelegate {
                     commit_type: CommitType::WithHandler {
                         commited_accounts: vec![ctx.accounts.deposit_recept.to_account_info()],
-                        call_handlers: vec![close_handler]
+                        call_handlers: vec![mint_handler, close_handler],
                     },
                     undelegate_type: UndelegateType::Standalone
                 }
             ),
-        };
-
-        undelegate_and_close_builder.build_and_invoke()?;
+        }.build_and_invoke()?;
 
         Ok(())
     }
