@@ -18,7 +18,7 @@ pub use state::*;
 use state::{pool::Pool, liquidity_provider::LiquidityProvider};
 
 
-declare_id!("AJsbHT9jGUrmci3QtM8naLpQ6PqwZnbM2SuH9pSbqGqJ");
+declare_id!("HL1aRtUJDBp4M37rvCo6No3PeDDS6Z6Pk1x2DFsaxwkt");
 
 #[ephemeral]
 #[program]
